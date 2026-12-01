@@ -1,0 +1,133 @@
+## Dementia and mortality in advanced CKD
+
+```{r}
+#| label: dementia-results-setup
+#| include: false
+library(ggplot2)
+library(survival)
+
+# Choose a run already saved by dementia_modelling.R.
+report_endpoint <- "diagnosis_or_medication"  # or "diagnosis_only"
+dementia_output_dir <- "C:/Users/rk535/OneDrive/1 - PhD/Data Science/CPRD/Github clone/CPRDKidneyFailureCognitive/CPRD-RobertK-CKD-cohort/Outputs/R tables"
+stopifnot(report_endpoint %in% c("diagnosis_or_medication", "diagnosis_only"))
+read_dementia <- function(name) {
+  path <- file.path(dementia_output_dir, paste0("dementia_", report_endpoint, "_", name, ".rds"))
+  if (!file.exists(path)) stop("Missing output: ", path, ". Run the modelling script for this endpoint.")
+  readRDS(path)
+}
+endpoint_description <- if (report_endpoint == "diagnosis_only") {
+  "first recorded dementia diagnosis"
+} else {
+  "first recorded dementia diagnosis or dementia medication prescription, whichever came first"
+}
+dementia_hr_table <- function(name) {
+  x <- read_dementia(name)
+  x$predictor[x$predictor == "is_case1"] <- "Advanced CKD vs matched controls"
+  knitr::kable(data.frame(
+    Predictor = x$predictor,
+    `Hazard ratio (95% CI)` = sprintf("%.2f (%.2f to %.2f)", x$hazard_ratio, x$lower_95_CI, x$upper_95_CI),
+    `p-value` = format.pval(x$p_value, digits = 3, eps = 0.001),
+    check.names = FALSE
+  ))
+}
+```
+
+Dementia was defined as the `r endpoint_description`. Counts refer to patient-index records. An individual can contribute at more than one index date.
+
+### Analysis population
+
+```{r}
+#| echo: false
+knitr::kable(read_dementia("cohort_counts"), col.names = c("Stage", "Records"))
+```
+
+```{r}
+#| echo: false
+dementia_counts <- read_dementia("event_counts")
+dementia_counts$is_case <- ifelse(dementia_counts$is_case == "1", "Advanced CKD", "Matched controls")
+knitr::kable(dementia_counts, col.names = c(
+  "Sample", "Group", "Records", "Dementia", "Death before dementia", "Censored", "All deaths during follow-up"
+))
+```
+
+### Dementia by CKD status (Kaplan–Meier)
+
+Death before dementia was treated as censoring. The vertical axis shows one minus the Kaplan–Meier estimate.
+
+```{r}
+#| echo: false
+print(read_dementia("km_dementia"))
+```
+
+### All-cause mortality by CKD status (Kaplan–Meier)
+
+Follow-up for mortality continued after dementia onset until death or the end of observation.
+
+```{r}
+#| echo: false
+print(read_dementia("km_death"))
+```
+
+### Cumulative incidence of dementia with death as a competing event
+
+The Aalen–Johansen estimate shows the probability of a recorded dementia event before death. A dementia event recorded on the day of death was counted as dementia.
+
+```{r}
+#| echo: false
+print(read_dementia("cif_dementia"))
+```
+
+### Cause-specific Cox models for dementia
+
+Hazard ratios describe the rate of a first dementia event among those still alive and dementia-free. All four models used the same complete-case sample, with robust standard errors clustered by patient. Matched controls were the reference group for advanced CKD.
+
+#### Model 1. Unadjusted
+
+```{r}
+#| echo: false
+dementia_hr_table("cox_unadjusted")
+```
+
+#### Model 2. Adjusted for sociodemographic factors
+
+Adjustment included age at index, gender, ethnicity and IMD decile.
+
+```{r}
+#| echo: false
+dementia_hr_table("cox_sociodemographic")
+```
+
+#### Model 3. Adjusted for dementia risk factors
+
+Adjustment included hypertension, hearing impairment, visual impairment, stroke or TIA, harmful alcohol use, smoking and diabetes duration.
+
+```{r}
+#| echo: false
+dementia_hr_table("cox_risk_factors")
+```
+
+#### Model 4. Fully adjusted
+
+Adjustment included both the sociodemographic factors and the dementia risk factors.
+
+```{r}
+#| echo: false
+dementia_hr_table("cox_full")
+```
+
+#### Proportional-hazards check for the full model
+
+```{r}
+#| echo: false
+dementia_ph <- read_dementia("ph_check")
+dementia_ph_table <- as.data.frame(dementia_ph$table)
+dementia_ph_table$p <- format.pval(dementia_ph_table$p, digits = 3, eps = 0.001)
+knitr::kable(dementia_ph_table, digits = 2, row.names = TRUE,
+             col.names = c("Chi-squared", "df", "p-value"))
+```
+
+```{r}
+#| echo: false
+#| fig-cap: "Scaled Schoenfeld residuals for advanced CKD in the full model."
+plot(dementia_ph["is_case"])
+```

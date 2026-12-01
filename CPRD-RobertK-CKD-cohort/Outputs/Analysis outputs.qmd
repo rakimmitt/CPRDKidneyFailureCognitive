@@ -15,8 +15,53 @@ Here is the baseline characteristics table by advanced CKD and dementia status. 
 #| warning: false
 #| message: false
 
-readRDS("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/18112026_baseline_characteristics_summary.rds") |>
+readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_baseline_characteristics.rds") |>
   flextable::flextable() |>
   flextable::theme_booktabs() |>
   flextable::autofit()
 ```
+
+Missing data is reported separately in the table below.
+
+```{r}
+#| label: tbl-missing
+#| tbl-cap: "Missing data from baseline table"
+#| echo: false
+#| warning: false
+#| message: false
+
+readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_missing_data.rds") |>
+  flextable::flextable() |>
+  flextable::theme_booktabs() |>
+  flextable::autofit()
+```
+
+Concordance between dementia diagnosis and Alzheimer's medication prescription is reported in the table below.
+```{r}
+#| label: tbl-dementia-concordance
+#| tbl-cap: "Dementia Concordance"
+#| echo: false
+#| warning: false
+#| message: false
+
+readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_dementia_concordance.rds") |>
+  flextable::flextable() |>
+  flextable::theme_booktabs() |>
+  flextable::autofit()
+```
+
+Concordance between hypertension diagnosis and anti-hypertensive medication prescription (ACEi, ARB, CCB, thiazide, K-sparing diuretics) is reported in the table below.
+
+```{r}
+#| label: tbl-hypertension-concordance
+#| tbl-cap: "Hypertension Concordance"
+#| echo: false
+#| warning: false
+#| message: false
+
+readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_hypertension_concordance.rds") |>
+  flextable::flextable() |>
+  flextable::theme_booktabs() |>
+  flextable::autofit()
+```
+

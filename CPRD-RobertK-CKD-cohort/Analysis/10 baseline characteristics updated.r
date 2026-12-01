@@ -9,7 +9,7 @@ rm(list=ls())
 
 # Load in combined cohort (NB may need to update cohort names if the files are updated)
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/18112026_combined_ckd_cohort_dm.Rda")
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/26112026_combined_ckd_cohort_dm.Rda")
 combined_2024 <- get(loaded_file[1])
 
 ##########
@@ -81,7 +81,7 @@ summary_data <- combined_summary %>%
 
 # Baseline hypertension: at least one pre-index diagnosis
     hypertension_present =
-      !is.na(pre_index_date_earliest_hypertension),
+      (pre_index_hypertension_dx_or_med == 1),
 
     # Missing dm_at_index denotes no diabetes in the merged cohort.
     diabetes_present = coalesce(dm_at_index == 1, FALSE),
@@ -286,11 +286,7 @@ summary_table <- group_statistics %>%
 
 print(summary_table, n = Inf, width = Inf)
 
-View(summary_table)
-saveRDS(summary_table, "C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/18112026_baseline_characteristics_summary.rds")
-
-quarto::quarto_render("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Outputs/Analysis outputs.qmd")
-
+saveRDS(summary_table, "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_baseline_characteristics.rds")
 
 # Report missing data separately
 
@@ -310,3 +306,30 @@ missing_data_table <- summary_data %>%
   )
 
 print(missing_data_table, n = Inf, width = Inf)
+
+saveRDS(missing_data_table, "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_missing_data.rds")
+
+dementia_concordance <- with(
+  combined_2024,
+  table(
+    `Post-index dementia code` = factor(
+      !is.na(post_index_date_first_alldementia),
+      levels = c(FALSE, TRUE),
+      labels = c("Absent", "Present")
+    ),
+    `Post-index dementia medication` = factor(
+      !is.na(post_index_date_first_dementia_medications),
+      levels = c(FALSE, TRUE),
+      labels = c("Absent", "Present")
+    )
+  )
+)
+
+dementia_concordance_df <- data.frame(
+  `Post-index dementia code` = rownames(dementia_concordance),
+  `Medication absent`  = as.integer(dementia_concordance[, "Absent"]),
+  `Medication present` = as.integer(dementia_concordance[, "Present"]),
+  check.names = FALSE
+)
+
+saveRDS(dementia_concordance_df, "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_dementia_concordance.rds")

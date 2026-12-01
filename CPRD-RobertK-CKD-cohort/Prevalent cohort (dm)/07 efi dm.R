@@ -149,13 +149,12 @@ cohort_index_dates <- matched_cohort %>% distinct(patid, index_date)
       ungroup()
     
 
-    # Merge pre_index_date data into the eFI table and create a boolean indicator (1 if 
-    # there was ever an occurrence of this deficit on or before index date)
+    # Merge into efi table and create binary indicator (1 if ever recorded on/before index date)
     efi <- efi %>%
       left_join(pre_index_date, by = c("patid", "index_date")) %>%
-      mutate(
-        !!pre_index_date_indicator := !is.na(!!pre_index_date_earliest_date_variable )
-      ) %>%
+      mutate(!!pre_index_date_indicator := as.integer(!is.na(.data[[pre_index_date_earliest_date_variable]])
+      )
+    ) %>%
       analysis$cached(
         interim_efi_table,
         indexes = list(c("patid", "index_date"))
@@ -198,3 +197,11 @@ cohort_index_dates <- matched_cohort %>% distinct(patid, index_date)
       "efi",
       unique_indexes = list(c("patid", "index_date"))
     )
+
+efi %>%
+  count(
+    pre_index_date_efi_hearing_impairment,
+    pre_index_date_efi_visual_impairment,
+    name = "n_index_records"
+  ) %>%
+  collect()

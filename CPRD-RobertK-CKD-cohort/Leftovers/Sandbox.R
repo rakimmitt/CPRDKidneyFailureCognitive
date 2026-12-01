@@ -267,3 +267,8 @@ dementia_concordance <- with(
 )
 
 dementia_concordance
+
+combined_2024 %>%
+  ungroup() %>%
+  count(source_database, match_record_id, name = "n_records") %>%
+  filter(!is.na(match_record_id), n_records > 1)

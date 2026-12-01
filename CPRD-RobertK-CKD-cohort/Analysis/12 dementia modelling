@@ -5,6 +5,8 @@ library(EHRBiomarkr)
 library(ggplot2)
 library(survival)
 
+# Load in the dementia cohort data (NB may need to update cohort names if the files are updated)
+
 loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/18112026_combined_ckd_cohort_dm.Rda")
 combined_2024 <- get(loaded_file[1])
 

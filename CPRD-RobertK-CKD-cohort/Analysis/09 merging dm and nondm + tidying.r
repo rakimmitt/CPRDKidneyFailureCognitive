@@ -1,3 +1,9 @@
+# This code loads in the diabetes_2024 and non_diabetes_2024 datasets,
+# merges them (while keeping only variables of interest), and then creates
+# a new variable for diabetes duration category, as well as a binary variable
+# for pre-index hypertension (making use of diagnosis and medication codes).
+
+
 #Setup
 library(tidyverse)
 library(dplyr)
@@ -268,11 +274,8 @@ combined_2024 %>%
 
 # Create ordinal categorial variable for diabetes duration
 
-duration_breaks <- c(seq(0, 30, by = 2), Inf)
-duration_labels <- c(
-  paste0(seq(0, 28, by = 2), "-<", seq(2, 30, by = 2), " years"),
-  "30+ years"
-)
+duration_breaks <- c(0, 2, 5, 10, 20, Inf)
+duration_labels <- c("0-2", "2-5", "5-10", "10-20", "20+")
 
 combined_2024 <- combined_2024 %>%
   mutate(
@@ -318,6 +321,129 @@ combined_2024 %>%
     )
   ) %>%
   print()
+
+# Defining hypertension by medication codes 
+# (RAASi, CCB, K-sparing diuretics, thiazides but not beta-blockers or loop diuretics), 
+# as well as diagnostic codes
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    pre_index_hypertension_dx_or_med = case_when(
+      !is.na(pre_index_date_earliest_hypertension) ~ 1L,
+      !is.na(pre_index_date_latest_ace_inhibitors) |
+        !is.na(pre_index_date_latest_arb) |
+        !is.na(pre_index_date_latest_ksparing_diuretics) |
+        !is.na(pre_index_date_latest_ca_channel_blockers) |
+        !is.na(pre_index_date_latest_thiazide_diuretics) ~ 1L,
+      TRUE ~ 0L
+    )
+  )
+
+combined_2024 %>%
+  group_by(is_case) %>%
+  summarise(
+    diagnosis_recorded = sum(!is.na(pre_index_date_earliest_hypertension)),
+    medication_only = sum(
+      is.na(pre_index_date_earliest_hypertension) & pre_index_hypertension_dx_or_med == 1L
+    ),
+    combined_total = sum(pre_index_hypertension_dx_or_med == 1L),
+    .groups = "drop"
+  )
+
+hypertension_concordance <- with(
+  combined_2024,
+  table(
+    `Post-index hypertension code` = factor(
+      !is.na(pre_index_date_earliest_hypertension),
+      levels = c(FALSE, TRUE),
+      labels = c("Absent", "Present")
+    ),
+    `Post-index hypertension medication` = factor(
+      !is.na(pre_index_date_latest_ace_inhibitors) |
+        !is.na(pre_index_date_latest_arb) |
+        !is.na(pre_index_date_latest_ksparing_diuretics) |
+        !is.na(pre_index_date_latest_ca_channel_blockers) |
+        !is.na(pre_index_date_latest_thiazide_diuretics),
+      levels = c(FALSE, TRUE),
+      labels = c("Absent", "Present")
+    )
+  )
+)
+
+hypertension_concordance_df <- data.frame(
+  `Post-index hypertension code` = rownames(hypertension_concordance),
+  `Medication absent`  = as.integer(hypertension_concordance[, "Absent"]),
+  `Medication present` = as.integer(hypertension_concordance[, "Present"]),
+  check.names = FALSE
+)
+
+saveRDS(hypertension_concordance_df, "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_hypertension_concordance.rds")
+
+
+# Create unique observation ID for each row, combining source dataset and match_record_id
+
+combined_2024 <- combined_2024 %>%
+  ungroup() %>%
+  mutate(
+    observation_id = stringr::str_c(source_dataset, match_record_id, sep = "_")
+  )
+
+# Both checks should pass silently
+stopifnot(
+  !anyNA(combined_2024$observation_id),
+  anyDuplicated(combined_2024$observation_id) == 0L
+)
+
+# Convert IMD decile to quintile
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    imd_quintile = case_when(
+      !is.na(imd_decile) ~ ceiling(imd_decile / 2),
+      TRUE ~ NA_real_
+    )
+  )
+
+# Create indicator for pre-index insulin use
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    pre_index_insulin = as.integer(!is.na(pre_index_date_earliest_insulin))
+  )
+
+# Record the smoking category to ensure never smoker is reference and to include unknown as a separate category
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    smoking_cat_for_model = factor(as.character(qrisk2_smoking_cat)),
+    smoking_cat_for_model = forcats::fct_na_value_to_level(
+      smoking_cat_for_model, level = "Unknown"
+    ),
+    smoking_cat_for_model = relevel(smoking_cat_for_model, ref = "0")
+  )
+
+# Include "unknown" factor for IMD quintile, with 1 as reference
+combined_2024 <- combined_2024 %>%
+  mutate(
+    imd_quintile_for_model = factor(as.character(imd_quintile)),
+    imd_quintile_for_model = forcats::fct_na_value_to_level(
+      imd_quintile_for_model, level = "Unknown"
+    ),
+    imd_quintile_for_model = relevel(imd_quintile_for_model, ref = "1")
+  )
+
+# Convert ethnicity to factor with White as reference
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    ethnicity_5cat = factor(ethnicity_5cat,
+      levels = c("0", "1", "2", "3", "4", "Missing")
+    )
+  )
+
+
+
+# Save dataset with today's date in the filename for version control
 
 today <- format(Sys.Date(), "%d%m%Y")
 
