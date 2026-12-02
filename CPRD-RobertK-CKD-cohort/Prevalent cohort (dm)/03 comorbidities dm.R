@@ -15,8 +15,7 @@ draft_suffix <- "pen1_eGFR60+"
 
 ############################################################################################
 
-comorbids <- c("rdd",
-               "acutepancreatitis",
+comorbids <- c("acutepancreatitis",
                "af",
                "angina",
                "anxiety_disorders",
@@ -98,7 +97,8 @@ comorbids <- c("rdd",
                "skininfection",
                "respiratorytractinfection",
                "highldl",
-                "tbi"
+               "tbi",
+               "rdd"
 )
 
 ############################################################################################

@@ -3,7 +3,6 @@
 # a new variable for diabetes duration category, as well as a binary variable
 # for pre-index hypertension (making use of diagnosis and medication codes).
 
-
 #Setup
 library(tidyverse)
 library(dplyr)
@@ -13,11 +12,13 @@ library(ggplot2)
 
 # Load in both cohorts - NB may need to update cohort names if the files are updated
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/18112026_matched_ckd_cohort_dm.Rda")
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/02122026_matched_ckd_cohort_dm.Rda")
 diabetes_2024 <- get(loaded_file[1])
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/12112026_matched_ckd_cohort_nondm.Rda")
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/02122026_matched_ckd_cohort_nondm.Rda")
 nondiabetes_2024 <- get(loaded_file[1])
+
+today <- format(Sys.Date(), "%d%m%Y")
 
 #############
 
@@ -164,6 +165,7 @@ conditions <- c(
   "genital_infection_nonspec",
   "giinfection",
   "haemodialysis",
+  "highldl",
   "hypertension",
   "incident_stroke",
   "infectiveotitisexterna",
@@ -177,6 +179,7 @@ conditions <- c(
   "peritoneal_dialysis",
   "pneumonia",
   "primary_incident_stroke",
+  "rdd",
   "renalaccessinfection",
   "respiratorytractinfection",
   "sepsis",
@@ -184,6 +187,7 @@ conditions <- c(
   "solidorgantransplant",
   "stroke",
   "surgicalsiteinfection",
+  "tbi",
   "tia",
   "transplant",
   "tuberculosis",
@@ -377,8 +381,8 @@ hypertension_concordance_df <- data.frame(
   check.names = FALSE
 )
 
-saveRDS(hypertension_concordance_df, "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_hypertension_concordance.rds")
-
+saveRDS(hypertension_concordance_df, file = paste0("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_hypertension_concordance.rds"))
+print(paste0("Saved as: C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_hypertension_concordance.rds"))
 
 # Create unique observation ID for each row, combining source dataset and match_record_id
 
@@ -441,10 +445,40 @@ combined_2024 <- combined_2024 %>%
     )
   )
 
+# Use HDL and TC to produce non-HDL cholesterol
 
+combined_2024 <- combined_2024 %>%
+  mutate(
+    same_lipid_date = !is.na(prehdl) &
+      !is.na(pretotalcholesterol) &
+      !is.na(prehdldate) &
+      !is.na(pretotalcholesteroldate) &
+      prehdldate == pretotalcholesteroldate,
+
+    prenonhdlcholesterol = if_else(
+      same_lipid_date,
+      pretotalcholesterol - prehdl,
+      NA_real_
+    ),
+
+    prenonhdlcholesteroldate = if_else(
+      same_lipid_date,
+      prehdldate,
+      NA
+    ),
+
+    prenonhdlcholesteroldatediff = if_else(
+      same_lipid_date,
+      coalesce(prehdldatediff, pretotalcholesteroldatediff),
+      NA
+    ),
+
+    highnonhdlcholesterol = as.integer(prenonhdlcholesterol >= 4.0)
+  ) %>%
+  select(-same_lipid_date)
 
 # Save dataset with today's date in the filename for version control
 
 today <- format(Sys.Date(), "%d%m%Y")
 
-save(combined_2024, file = paste0("C:/Users/rk535/OneDrive - University of Exeter/","CPRD/2024/Raw data/", today, "_combined_ckd_cohort_dm.Rda"))
+save(combined_2024, file = paste0("C:/Users/rk535/OneDrive - University of Exeter/","CPRD/2024/Raw data/", today, "_combined_ckd_cohort.Rda"))

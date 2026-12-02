@@ -272,3 +272,56 @@ combined_2024 %>%
   ungroup() %>%
   count(source_database, match_record_id, name = "n_records") %>%
   filter(!is.na(match_record_id), n_records > 1)
+
+library(tidyverse)
+
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/02122026_matched_ckd_cohort_nondm.Rda")
+nondiabetes_2024 <- get(loaded_file[1])
+
+column_name <- "prenonhdlcholesterol"
+
+combined_2024 %>%
+filter(is_case == 0) %>%
+  summarise(
+    n_observed = sum(!is.na(.data[[column_name]])),
+    n_missing = sum(is.na(.data[[column_name]])),
+    mean = mean(.data[[column_name]], na.rm = TRUE),
+    sd = sd(.data[[column_name]], na.rm = TRUE),
+    median = median(.data[[column_name]], na.rm = TRUE),
+    iqr = IQR(.data[[column_name]], na.rm = TRUE),
+    max = max(.data[[column_name]], na.rm = TRUE),
+    min = min(.data[[column_name]], na.rm = TRUE)
+  )
+
+  combined_2024 <- combined_2024 %>%
+  mutate(
+    same_lipid_date = !is.na(prehdl) &
+      !is.na(pretotalcholesterol) &
+      !is.na(prehdldate) &
+      !is.na(pretotalcholesteroldate) &
+      prehdldate == pretotalcholesteroldate,
+
+    prenonhdlcholesterol = if_else(
+      same_lipid_date,
+      pretotalcholesterol - prehdl,
+      NA_real_
+    ),
+
+    prenonhdlcholesteroldate = if_else(
+      same_lipid_date,
+      prehdldate,
+      NA
+    ),
+
+    prenonhdlcholesteroldatediff = if_else(
+      same_lipid_date,
+      coalesce(prehdldatediff, pretotalcholesteroldatediff),
+      NA
+    ),
+
+    highnonhdlcholesterol = as.integer(prenonhdlcholesterol >= 4.0)
+  ) %>%
+  select(-same_lipid_date)
+
+
+colnames(nondiabetes_2024)[grepl("rdd", colnames(nondiabetes_2024))]

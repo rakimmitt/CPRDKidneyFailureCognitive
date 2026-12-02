@@ -12,6 +12,8 @@ rm(list=ls())
 loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/26112026_combined_ckd_cohort_dm.Rda")
 combined_2024 <- get(loaded_file[1])
 
+today <- format(Sys.Date(), "%d%m%Y")
+
 ##########
 
 # Check for pre-index dementia (this should have been excluded prior to matching)
@@ -171,7 +173,6 @@ cohort_totals <- summary_data %>%
 
 print(cohort_totals)
 
-
 # Calculate statistics for the four groups
 
 group_statistics <- summary_data %>%
@@ -286,7 +287,8 @@ summary_table <- group_statistics %>%
 
 print(summary_table, n = Inf, width = Inf)
 
-saveRDS(summary_table, "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_baseline_characteristics.rds")
+saveRDS(summary_table, file = paste0("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_baseline_characteristics.rds"))
+print(paste0("Saved as: C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_baseline_characteristics.rds"))
 
 # Report missing data separately
 
@@ -307,7 +309,8 @@ missing_data_table <- summary_data %>%
 
 print(missing_data_table, n = Inf, width = Inf)
 
-saveRDS(missing_data_table, "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_missing_data.rds")
+saveRDS(missing_data_table, file = paste0("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_missing_data.rds"))
+print(paste0("Saved as: C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_missing_data.rds"))
 
 dementia_concordance <- with(
   combined_2024,
@@ -332,4 +335,5 @@ dementia_concordance_df <- data.frame(
   check.names = FALSE
 )
 
-saveRDS(dementia_concordance_df, "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\20261125_dementia_concordance.rds")
+saveRDS(dementia_concordance_df, file = paste0("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_dementia_concordance.rds"))
+print(paste0("Saved as: C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_dementia_concordance.rds"))
