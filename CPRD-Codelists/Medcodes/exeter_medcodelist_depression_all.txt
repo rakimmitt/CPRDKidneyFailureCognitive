@@ -1,160 +1,176 @@
-MedCodeID	Term
-2740851000006114	Severe recurrent major depression with psychotic features, mood-incongruent
-2798691000006112	Moderate recurrent major depression
-294837015	Recurrent major depressive episodes, mild
-294838013	Recurrent major depressive episodes, moderate
-424671000006116	[X]Recurrent severe episodes of psychotic depression
-294840015	Recurrent major depressive episodes, severe, with psychosis
-424551000006113	[X]Recurr severe episodes/psychogenic depressive psychosis
-11921141000006115	[X]Recurrent severe episodes/reactive depressive psychosis
-2540711000006115	Chronic recurrent major depressive disorder
-182721000006111	Recurrent major depressive episodes
-396081000006116	[X]Major depression, recurrent without psychotic symptoms
-294836012	Recurrent major depressive episodes, unspecified
-294845013	Recurrent major depressive episode NOS
-410861011	Endogenous depression - recurrent
-7965191000006118	Severe recurrent major depression
-2957311000006113	Severe recurrent major depression with psychotic features
-424571000006115	[X]Recurrent depress disorder cur epi severe with psyc symp
-424541000006111	[X]Recurr severe episodes/major depression+psychotic symptom
-6081011000006117	Recurrent major depressive disorder with melancholic features
-3032461000006117	Severe recurrent major depression with psychotic features, mood-congruent
-3033261000006113	Recurrent major depression in partial remission
-396771000006117	[X] Manic-depressive psychosis, depressed type without psychotic symptoms
-3087971000006112	Severe recurrent major depression without psychotic features
-3122721000006111	Recurrent major depressive disorder with atypical features
-3140411000006112	Recurrent major depressive disorder with catatonic features
-3149661000006117	Mild recurrent major depression
-3578861000006116	Recurrent major depressive disorder
-3578851000006118	Recurrent major depression
-3606411000006115	Recurrent major depression in remission
-3660551000006117	Recurrent major depressive disorder with postpartum onset
-7803691000006116	Minimal recurrent major depression
-7803701000006116	Moderately severe recurrent major depression
-8232591000006117	Recurrent major depressive episodes, severe, with psychosis, psychosis in remission
-1755911000006110	[X]Recurrent major depressive episodes, severe, with psychosis, psychosis in remission
-182771000006112	Recurrent major depressive episodes, severe
-182801000006114	Recurrent major depressive episodes, partial/unspec remission
-8237831000006115	Recurrent major depressive episodes, in partial remission
-8237841000006113	Recurrent major depressive episodes, in remission
-294843018	Recurrent major depression in full remission
-294844012	Recurrent depression
-295537016	Chronic depression
-296181011	[X]Recurrent depressive disorder, current episode moderate
-401873013	[X]Recurrent depressive disorder
-424651000006114	[X]Recurrent episodes of reactive depression
-425751000006115	[X]Seasonal depressive disorder
-425411000006110	SAD - Seasonal affective disorder
-424641000006112	[X]Recurrent episodes of psychogenic depression
-424631000006119	[X]Recurrent episodes of depressive reaction
-296180012	[X]Recurrent depressive disorder, current episode mild
-432511000006119	[X]Vital depression, recurrent without psychotic symptoms
-424531000006118	[X]Recurr depress disorder cur epi severe without psyc sympt
-379781000006118	[X]Endogenous depression without psychotic symptoms
-396781000006119	[X]Manic-depress psychosis, depressed type+psychotic symptoms
-424681000006118	Recurrent reactive depressive episodes, severe, with psychosis
-379771000006116	[X]Endogenous depression with psychotic symptoms
-296198011	[X]Recurrent depressive disorder, currently in remission
-296199015	[X]Other recurrent depressive disorders
-401876017	[X]Recurrent depressive disorder, unspecified
-398841000006119	[X]Monopolar depression NOS
-294642013	Presenile dementia with depression
-294646011	Senile dementia with depression
-294824018	Single major depressive episode, unspecified
-294825017	Mild major depression, single episode
-294826016	Moderate major depression, single episode
-142541000006115	Severe major depression, single episode
-294828015	Single major depressive episode, severe, with psychosis
-142521000006110	Major depression single episode, in partial remission
-294831019	Single episode of major depression in full remission
-294832014	Single major depressive episode NOS
-294836012	Recurrent major depressive episodes, unspecified
-294837015	Recurrent major depressive episodes, mild
-294838013	Recurrent major depressive episodes, moderate
-182771000006112	Recurrent major depressive episodes, severe
-294840015	Recurrent major depressive episodes, severe, with psychosis
-182801000006114	Recurrent major depressive episodes, partial/unspec remission
-294843018	Recurrent major depression in full remission
-294844012	Recurrent depression
-294845013	Recurrent major depressive episode NOS
-294894013	Atypical depressive disorder
-294918011	Psychotic reactive depression
-294917018	Reactive depressive psychosis
-882671000006112	Depression
-295535012	Depressive disorder
-882681000006110	Depression NOS
-295536013	Postviral depression
-295537016	Chronic depression
-296137015	Mild depression
-882811000006119	Mild depression
-296138013	[X]Moderate depressive episode
-882821000006110	Moderate depression
-296181011	[X]Recurrent depressive disorder, current episode moderate
-441826016	Endogenous depression
-401766011	Major depression, single episode
-642461000006116	Endogenous depression first episode
-346972018	Endogenous depression first episode
-474171000006112	Agitated depression
-182721000006111	Recurrent major depressive episodes
-410861011	Endogenous depression - recurrent
-369982012	Seasonal affective disorder
-346973011	Masked depression
-138421012	Agitated depression
-488211000006112	Mixed anxiety and depressive disorder
-202561000006114	Prolonged depressive adjustment reaction
-423041000006119	[X]Post-schizophrenic depression
-425501000006113	Schizoaffective disorder, depressive type
-425561000006114	[X]Schizoaffective psychosis, depressive type
-425691000006119	[X]Schizophreniform psychosis, depressive type
-426941000006110	[X]Single episode of psychogenic depression
-426971000006119	[X]Single episode of reactive depression
-426911000006111	[X]Single episode of depressive reaction
-376721000006114	Depressive episode
-223741000000112	Severe depression
-426891000006114	[X] Single episode agitated depression without psychotic symptoms
-401866015	[X]Severe depressive episode without psychotic symptoms
-882831000006113	Severe depression
-426991000006118	[X]Single episode vital depression w'out psychotic symptoms
-401869010	[X]Severe depressive episode with psychotic symptoms
-426951000006112	[X]Single episode of psychogenic depressive psychosis
-426921000006115	[X]Single episode of major depression and psychotic symptoms
-426981000006116	[X]Single episode of reactive depressive psychosis
-426961000006114	[X]Single episode of psychotic depression
-213641000000111	[X]Mild depression
-1715771000006112	Mild major depression
-1715181000006114	Moderate major depression
-1715781000006110	Severe major depression without psychotic features
-1715191000006112	Severe major depression with psychotic features
-426931000006117	[X]Single episode of masked depression NOS
-366561000006119	[X]Atypical depression
-401871010	[X]Other depressive episodes
-359121000006116	Reactive depression
-376691000006116	Depression
-401872015	[X]Depressive episode, unspecified
-376711000006118	[X]Depressive disorder NOS
-423611000006111	[X]Prolonged single episode of reactive depression
-401873013	[X]Recurrent depressive disorder
-424651000006114	[X]Recurrent episodes of reactive depression
-424641000006112	[X]Recurrent episodes of psychogenic depression
-425751000006115	[X]Seasonal depressive disorder
-425411000006110	SAD - Seasonal affective disorder
-424631000006119	[X]Recurrent episodes of depressive reaction
-296180012	[X]Recurrent depressive disorder, current episode mild
-396771000006117	[X] Manic-depressive psychosis, depressed type without psychotic symptoms
-379781000006118	[X]Endogenous depression without psychotic symptoms
-432511000006119	[X]Vital depression, recurrent without psychotic symptoms
-424531000006118	[X]Recurr depress disorder cur epi severe without psyc sympt
-396081000006116	[X]Major depression, recurrent without psychotic symptoms
-396781000006119	[X]Manic-depress psychosis, depressed type+psychotic symptoms
-424571000006115	[X]Recurrent depress disorder cur epi severe with psyc symp
-424551000006113	[X]Recurr severe episodes/psychogenic depressive psychosis
-424671000006116	[X]Recurrent severe episodes of psychotic depression
-424541000006111	[X]Recurr severe episodes/major depression+psychotic symptom
-424681000006118	Recurrent reactive depressive episodes, severe, with psychosis
-379771000006116	[X]Endogenous depression with psychotic symptoms
-296198011	[X]Recurrent depressive disorder, currently in remission
-296199015	[X]Other recurrent depressive disorders
-401876017	[X]Recurrent depressive disorder, unspecified
-398841000006119	[X]Monopolar depression NOS
-398351000006110	[X]Mild anxiety depression
-398561000006117	[X]Mixed anxiety and depressive disorder
+MedCodeId	Observations	OriginalReadCode	CleansedReadCode	Term	SnomedCTConceptId	SnomedCTDescriptionId	Release	EmisCodeCategoryId
+138421012	153668	E135	E135.00	Agitated depression	83458005	138421012	NA	32
+251629019	1554595	1465	1465.00	H/O: depression	161469008	251629019	NA	32
+294824018	28562	E1120	E112000	Single major depressive episode, unspecified	36923009	61590015	NA	32
+294825017	60325	E1121	E112100	Mild major depression, single episode	79298009	131561018	NA	32
+294826016	60327	E1122	E112200	Moderate major depression, single episode	15639000	26507014	NA	32
+294828015	17423	E1124	E112400	Single major depressive episode, severe, with psychosis	191604000	294828015	NA	32
+294831019	369	E1126	E112600	Single episode of major depression in full remission	19527009	3304522019	NA	32
+294832014	9328	E112z	E112z00	Single major depressive episode NOS	36923009	61590015	NA	32
+294836012	12738	E1130	E113000	Recurrent major depressive episodes, unspecified	268621008	401767019	NA	32
+294837015	13190	E1131	E113100	Recurrent major depressive episodes, mild	191610000	294837015	NA	32
+294838013	29280	E1132	E113200	Recurrent major depressive episodes, moderate	191611001	294838013	NA	32
+294840015	16710	E1134	E113400	Recurrent major depressive episodes, severe, with psychosis	191613003	294840015	NA	32
+294843018	1022	E1136	E113600	Recurrent major depression in full remission	46244001	3304524018	NA	32
+294844012	418727	E1137	E113700	Recurrent depression	191616006	294844012	NA	32
+294845013	12514	E113z	E113z00	Recurrent major depressive episode NOS	268621008	401767019	NA	32
+294894013	1842	E11y2	E11y200	Atypical depressive disorder	191659001	294894013	NA	32
+295535012	5908109	E2B	E2B..00	Depressive disorder	35489007	59212011	NA	32
+295537016	343519	E2B1	E2B1.00	Chronic depression	192080009	295537016	NA	32
+296137015	273678	Eu320	Eu32000	Mild depression	310495003	454082014	NA	32
+296138013	831341	Eu321	Eu32100	[X]Moderate depressive episode	310496002	454083016	NA	32
+296180012	8454	Eu330	Eu33000	[X]Recurrent depressive disorder, current episode mild	310495003	454082014	NA	32
+296181011	23522	Eu331	Eu33100	[X]Recurrent depressive disorder, current episode moderate	310496002	454083016	NA	32
+296198011	3453	Eu334	Eu33400	[X]Recurrent depressive disorder, currently in remission	698957003	2981573016	NA	32
+296199015	1603	Eu33y	Eu33y00	[X]Other recurrent depressive disorders	191616006	294844012	NA	32
+346972018	106283	E112-3	E112.13	Endogenous depression first episode	231499006	346972018	NA	32
+346973011	7080	E11z2	E11z200	Masked depression	231500002	346973011	NA	32
+401766011	504471	E112	E112.00	Major depression, single episode	36923009	61590015	NA	32
+401866015	193770	Eu322	Eu32200	[X]Severe depressive episode without psychotic symptoms	310497006	454084010	NA	32
+401869010	65617	Eu323	Eu32300	[X]Severe depressive episode with psychotic symptoms	191604000	294828015	NA	32
+401871010	9297	Eu32y	Eu32y00	[X]Other depressive episodes	35489007	59212011	NA	32
+401872015	755659	Eu32z	Eu32z00	[X]Depressive episode, unspecified	35489007	486185019	NA	32
+401873013	341601	Eu33	Eu33.00	[X]Recurrent depressive disorder	191616006	294844012	NA	32
+401876017	13231	Eu33z	Eu33z00	[X]Recurrent depressive disorder, unspecified	191616006	294844012	NA	32
+410861011	239653	E113-1	E113.11	Endogenous depression - recurrent	274948002	410861011	NA	32
+441826016	269034	E112-4	E112.14	Endogenous depression	300706003	441826016	NA	32
+1494612017	117296	1B1U-1	1B1U.11	Depressive symptoms	394924000	1494612017	NA	27
+2164005017	2241145	1BT	1BT..00	Depressed mood	366979004	490537016	NA	27
+2164006016	3381462	1B17	1B17.00	Depressed	366979004	490537016	NA	27
+142521000006110	548	E1125	E112500	Major depression single episode, in partial remission	70747007	117520015	NA	32
+142541000006115	19570	E1123	E112300	Severe major depression, single episode	251000119105	2916281014	NA	32
+182721000006111	63016	E113	E113.00	Recurrent major depressive episodes	268621008	401767019	NA	32
+182771000006112	12037	E1133	E113300	Recurrent major depressive episodes, severe	764611000000100	1696221000000111	NA	32
+182801000006114	677	E1135	E113500	Recurrent major depressive episodes,partial/unspec remission	764691000000109	1696381000000115	NA	32
+213641000000111	103611	Eu324	Eu32400	[X]Mild depression	310495003	213641000000111	NA	32
+223741000000112	18426	Eu322-2	Eu32212	Severe depression	310497006	454084010	NA	32
+366561000006119	1210	Eu32y-1	Eu32y11	[X]Atypical depression	191659001	294894013	NA	32
+376691000006116	7172215	Eu32z-1	Eu32z11	Depression	35489007	486184015	NA	32
+376711000006118	61767	Eu32z-2	Eu32z12	[X]Depressive disorder NOS	35489007	486185019	NA	32
+376721000006114	354670	Eu32	Eu32.00	Depressive episode	35489007	486185019	NA	32
+376741000006119	3346	Eu341-1	Eu34111	[X]Depressive neurosis	78667006	130534012	NA	32
+379771000006116	8595	Eu333-1	Eu33311	[X]Endogenous depression with psychotic symptoms	73867007	122670017	NA	32
+379781000006118	20278	Eu332-1	Eu33211	[X]Endogenous depression without psychotic symptoms	300706003	441826016	NA	32
+396081000006116	2181	Eu332-2	Eu33212	[X]Major depression, recurrent without psychotic symptoms	268621008	401767019	NA	32
+398351000006110	30568	Eu412-1	Eu41211	[X]Mild anxiety depression	231504006	346979010	NA	32
+398561000006117	384939	Eu412	Eu41200	[X]Mixed anxiety and depressive disorder	231504006	346979010	NA	32
+398841000006119	129	Eu33z-1	Eu33z11	[X]Monopolar depression NOS	35489007	59212011	NA	32
+399961000006118	10285	Eu341-3	Eu34113	Depressive neurosis	78667006	130534012	NA	32
+419841000006116	16558	Eu341-4	Eu34114	[X]Persistant anxiety depression	231504006	346979010	NA	32
+424531000006118	7262	Eu332	Eu33200	[X]Recurr depress disorder cur epi severe without psyc sympt	310497006	454084010	NA	32
+424541000006111	1976	Eu333-3	Eu33313	[X]Recurr severe episodes/major depression+psychotic symptom	28475009	47670016	NA	32
+424551000006113	1336	Eu333-4	Eu33314	[X]Recurr severe episodes/psychogenic depressive psychosis	191613003	294840015	NA	32
+424561000006110	433	Eu3y1-1	Eu3y111	[X]Recurrent brief depressive episodes	40568001	67653019	NA	32
+424571000006115	6368	Eu333	Eu33300	[X]Recurrent depress disorder cur epi severe with psyc symp	28475009	47670016	NA	32
+424641000006112	2660	Eu33-2	Eu33.12	[X]Recurrent episodes of psychogenic depression	191616006	294844012	NA	32
+424671000006116	4913	Eu333-5	Eu33315	[X]Recurrent severe episodes of psychotic depression	191613003	294840015	NA	32
+426891000006114	692	Eu322-1	Eu32211	[X] Single episode agitated depression without psychotic symptoms	310497006	454084010	NA	32
+426921000006115	1050	Eu323-1	Eu32311	[X]Single episode of major depression and psychotic symptoms	191604000	294828015	NA	32
+426931000006117	150	Eu32y-2	Eu32y12	[X]Single episode of masked depression NOS	231500002	346973011	NA	32
+426941000006110	1620	Eu32-2	Eu32.12	[X]Single episode of psychogenic depression	87414006	2951871015	NA	32
+426951000006112	177	Eu323-2	Eu32312	[X]Single episode of psychogenic depressive psychosis	191676002	294917018	NA	32
+426961000006114	2224	Eu323-3	Eu32313	[X]Single episode of psychotic depression	191604000	294828015	NA	32
+426991000006118	132	Eu322-3	Eu32213	[X]Single episode vital depression w'out psychotic symptoms	310497006	454084010	NA	32
+432511000006119	12	Eu332-4	Eu33214	[X]Vital depression, recurrent without psychotic symptoms	310497006	454084010	NA	32
+474171000006112	102353	E112-1	E112.11	Agitated depression	83458005	138421012	NA	32
+488211000006112	11632305	E2003	E200300	Mixed anxiety and depressive disorder	231504006	346979010	NA	32
+613791000006115	38909	E11-2	E11..12	Depressive psychoses	35489007	59212011	NA	32
+642461000006116	66840	E112-2	E112.12	Endogenous depression first episode	231499006	346972018	NA	32
+681801000000113	46	9kQ-1	9kQ..11	On full dose long term treatment for depression	361761000000106	681801000000113	NA	37
+882671000006112	323323	E2B-98	E2B..98	Depression	609311000000100	882671000006112	NA	32
+882681000006110	216699	E2B-99	E2B..99	Depression NOS	609311000000100	882681000006110	NA	32
+882811000006119	5740	Eu320-99	Eu32099	Mild depression	430421000000104	882811000006119	NA	32
+882821000006110	16204	Eu321-99	Eu32199	Moderate depression	465441000000108	882821000006110	NA	32
+882831000006113	4847	Eu322-99	Eu32299	Severe depression	397701000000102	882831000006113	NA	32
+909681000006110	6560	HNGNQRF13		[RFC] Depression	909681000006106	909681000006110	NA	12
+1680571000006118	332	9kQ	9kQ..00	On full dose long term treatment depression - enh serv admin	361761000000106	681801000000113	NA	37
+1715181000006114	15295	Eu326	Eu32600	Moderate major depression	832007	2451016	NA	32
+1715191000006112	16621	Eu328	Eu32800	Severe major depression with psychotic features	73867007	122670017	NA	32
+1715771000006112	1492	Eu325	Eu32500	Mild major depression	87512008	145089017	NA	32
+1715781000006110	6322	Eu327	Eu32700	Severe major depression without psychotic features	75084000	124707013	NA	32
+1755901000006112	2203	Eu329	Eu32900	[X]Single major depressive episode, severe, with psychosis, psychosis in remission	755321000000106	1667601000000117	NA	32
+1755911000006110	2972	Eu32A	Eu32A00	[X]Recurrent major depressive episodes, severe, with psychosis, psychosis in remission	755331000000108	1667611000000115	NA	32
+1823881000006110	234	EMISNQDE36		Depression confirmed	1823881000006106	1823881000006110	NA	27
+1972111000006114	48	EMISICD10|F0632		Organic depressive disorder	1972111000006105	1972111000006114	NA	32
+1975981000006114	68	EMISICD10|F3200		Mild depressive episode, without somatic syndrome	1975981000006105	1975981000006114	NA	32
+1975991000006112	69	EMISICD10|F3201		Mild depressive episode, with somatic syndrome	1975991000006108	1975991000006112	NA	32
+1976021000006115	498	EMISICD10|F3210		Moderate depressive episode, without somatic syndrome	1976021000006104	1976021000006115	NA	32
+1976051000006112	450	EMISICD10|F3211		Moderate depressive episode, with somatic syndrome	1976051000006108	1976051000006112	NA	32
+1976211000006116	86	EMISICD10|F3300		Recurrent depressive disorder, current episode mild, without somatic syndrome	1976211000006100	1976211000006116	NA	32
+1976231000006110	69	EMISICD10|F3301		Recurrent depressive disorder, current episode mild, with somatic syndrome	1976231000006106	1976231000006110	NA	32
+1976251000006115	443	EMISICD10|F3310		Recurrent depressive disorder, current episode moderate, without somatic syndrome	1976251000006104	1976251000006115	NA	32
+1976271000006113	228	EMISICD10|F3311		Recurrent depressive disorder, current episode moderate, with somatic syndrome	1976271000006109	1976271000006113	NA	32
+1976411000006115	95	EMISICD10|F3810		Other recurrent mood affective disorders, recurrent brief depressive disorder	1976411000006104	1976411000006115	NA	32
+2540711000006115	14	^ESCTCH254071		Chronic recurrent major depressive disorder	2618002	5460017	NA	31
+2724681000006112	14	^ESCTCH272468		Chronic major depressive disorder, single episode	14183003	24135018	NA	32
+2729751000000118	295	^ESCT1171772		Recurrent depression with current severe episode and psychotic features	1089511000000100	2729751000000118	NA	32
+2729991000000112	233	^ESCT1171782		Recurrent depression with current severe episode without psychotic features	1089631000000109	2729991000000112	NA	32
+2730011000000110	324	^ESCT1171783		Recurrent depression with current moderate episode	1089641000000100	2730011000000110	NA	32
+2798691000006112	117	^ESCTMO279869		Moderate recurrent major depression	18818009	31734016	NA	32
+2821731000006115	3	^ESCTSE282173		Severe major depression, single episode, with psychotic features, mood-incongruent	20250007	34058010	NA	32
+2957311000006113	1394	^ESCTSE295731		Severe recurrent major depression with psychotic features	28475009	47670016	NA	32
+2993091000006116	5	^ESCTMA299309		Major depression in partial remission	30605009	51226016	NA	32
+3033261000006113	9	^ESCTRE303326		Recurrent major depression in partial remission	33135002	55297012	NA	32
+3042901000006110	1	^ESCTSE304290		Severe major depression with psychotic features, mood-congruent	33736005	56329012	NA	31
+3071791000006111	287	^ESCTDE307179		Depressive illness	35489007	486186018	NA	32
+3071801000006112	1634	^ESCTDE307180		Depressed	35489007	486187010	NA	32
+3087971000006112	366	^ESCTSE308797		Severe recurrent major depression without psychotic features	36474008	60885016	NA	32
+3094951000006111	7	^ESCTMA309495		Major depressive disorder, single episode	36923009	61592011	NA	32
+3140411000006112	1	^ESCTRE314041		Recurrent major depressive disorder with catatonic features	39809009	67125015	NA	31
+3149661000006117	22	^ESCTMI314966		Mild recurrent major depression	40379007	67318015	NA	32
+3153071000006116	946	^ESCTRE315307		Recurrent brief depressive disorder	40568001	67653019	NA	32
+3190221000006112	95	^ESCTMA319022		Major depression in remission	42810003	71441018	NA	32
+3192061000006110	2	^ESCTMA319206		Major depressive disorder, single episode with atypical features	42925002	71628011	NA	32
+3286331000006115	2	^ESCTMI328633		Minor depressive disorder	48589009	80967017	NA	31
+3531371000006112	11	^ESCTMA353137		Major depression in complete remission	63412003	105407010	NA	32
+3537261000006119	4	^ESCTMA353726		Major depressive disorder, single episode with melancholic features	63778009	105998019	NA	32
+3578851000006118	2	^ESCTRE357885		Recurrent major depression	66344007	110183011	NA	31
+3578861000006116	193	^ESCTRE357886		Recurrent major depressive disorder	66344007	110186015	NA	31
+3606411000006115	77	^ESCTRE360641		Recurrent major depression in remission	68019004	112983018	NA	32
+3628471000006116	49	^ESCTMA362847		Major depressive disorder, single episode with catatonic features	69392006	115270017	NA	32
+3700911000006115	78	^ESCTPS370091		Psychotic depression	73867007	122673015	NA	32
+3733211000006112	2	^ESCTMO373321		Mood disorder, condition with depressive features	75837004	2951758011	NA	31
+3743451000006110	415	^ESCTSE374345		Severe major depression, single episode, without psychotic features	76441001	126947013	NA	32
+3767531000006119	112	^ESCTSE376753		Severe major depression, single episode, with psychotic features, mood-congruent	77911002	129301014	NA	32
+4539951000006117	2	^ESCTHI453995		History of depressive disorder	161469008	2820279015	NA	32
+4539971000006110	37	^ESCTHI453997		History of depression	161469008	2987042018	NA	32
+5024071000006118	372	^ESCTAN502407		Anxiety depression	231504006	346980013	NA	32
+5248911000006110	151	^ESCTDE524891		Depression worse in morning	247801000	369979019	NA	31
+5248931000006116	44	^ESCTDE524893		Depression worse later in day	247802007	369981017	NA	31
+5359021000006116	108	^ESCTDE535902		Depression	255339005	380529010	NA	31
+6000711000006112	52464	^ESCTMO600071		Moderate depression	310496002	454083016	NA	32
+6337491000006116	1795	^ESCTMA633749		Major depressive disorder	370143000	1208903011	NA	32
+6337501000006112	20	^ESCTMA633750		Major depression	370143000	1228731019	NA	32
+7127651000006115	6	^ESCTSE712765		Severe major depression, single episode, with psychotic features	430852001	2773661014	NA	31
+7127661000006118	23	^ESCTMA712766		Major depressive disorder, single episode, severe with psychotic features	430852001	2770929013	NA	31
+7382291000006112	1	^ESCTSE738229		Severe major depression	450714000	2916746011	NA	31
+7515151000006115	346	^ESCTDE751515		Depressive disorder in remission	698957003	2981573016	NA	32
+7695931000006118	11	^ESCTAC769593		Acute depression	712823008	3285655014	NA	31
+7788661000006119	87	^ESCTMO778866		Moderately severe depression	719593009	3317073015	NA	31
+7803711000006118	138	^ESCTMO780371		Moderately severe major depression single episode	720453001	3320815018	NA	32
+7803731000006112	4	^ESCTMI780373		Minimal major depression single episode	720454007	3320818016	NA	32
+7882721000006118	3	^ESCTMA788272		Major depression with psychotic features	726772006	3498367016	NA	31
+7965191000006118	2	^ESCTSE796519		Severe recurrent major depression	281000119103	2967289019	NA	31
+8232571000006118	1590	^ESCTSI823257		Single major depressive episode, severe, with psychosis, psychosis in remission	755321000000106	1662041000000111	NA	32
+8232591000006117	1024	^ESCTRE823259		Recurrent major depressive episodes, severe, with psychosis, psychosis in remission	755331000000108	1662061000000112	NA	32
+8237831000006115	8	^ESCTRE823783		Recurrent major depressive episodes, in partial remission	764691000000109	1696381000000115	NA	32
+8237841000006113	9	^ESCTRE823784		Recurrent major depressive episodes, in remission	764701000000109	1696401000000115	NA	31
+8237851000006110	27	^ESCTSI823785		Single major depressive episode, in remission	764711000000106	1696421000000112	NA	32
+9901161000006120	86	^ESCTMI990116		Mild major depressive disorder co-occurrent with anxiety single episode	16265951000119108	3447118014	NA	32
+9901261000006114	52	^ESCTMO990126		Moderate major depressive disorder co-occurrent with anxiety single episode	16266831000119100	3447116013	NA	32
+9901281000006116	32	^ESCTSE990128		Severe major depressive disorder co-occurrent with anxiety single episode	16266991000119108	3447111015	NA	32
+12127531000006112	263	^ESCT1212753		Recurrent mild major depressive disorder co-occurrent with anxiety	16264621000119108	3646259011	NA	32
+12127541000006116	162	^ESCT1212754		Recurrent severe major depressive disorder co-occurrent with anxiety	16264821000119108	3646266012	NA	32
+12127551000006118	354	^ESCT1212755		Recurrent moderate major depressive disorder co-occurrent with anxiety	16264901000119108	3646265011	NA	32
+12127561000006116	16	^ESCT1212756		Recurrent major depressive disorder co-occurrent with anxiety in full remission	16265061000119104	3647170015	NA	32
+12127571000006112	15	^ESCT1212757		Recurrent major depressive disorder in partial remission co-occurrent with anxiety	16265301000119106	3647431019	NA	32
+12735821000006110	6	^ESCT1273582		Counselling for depression	286711000000107	1884181000000115	NA	31
+13962531000006112	2663	^ESCT1396253		Follow up for depression	870191006	3968431012	NA	37
+13974501000006116	1217067	^ESCT1397450		Depressive episode	871840004	3977029010	NA	27
+13974511000006116	2	^ESCT1397451		Episode of depression	871840004	3977160012	NA	27
+14095721000006120	3	^ESCT1409572		Counselling for depression	286711000000107	3880516011	NA	31
+14357561000006116	366	^ESCT1435756		Digital cognitive behavioural therapy for depression	149631000000108	1825321000000114	NA	32
+14357571000006112	68	^ESCT1435757		Digital CBT (cognitive behavioural therapy) for depression	149631000000108	1825331000000111	NA	32
+14452211000006112	175	^ESCT1445221		Treatment resistant depression	1153570009	4565097010	NA	32
+14452261000006112	28	^ESCT1445226		Persistent depressive disorder	1153575004	4565125014	NA	32
+15048961000006116	2	^ESCT1504896		Postmenopausal depression	1260298008	5160098015	NA	32

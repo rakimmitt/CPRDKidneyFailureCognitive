@@ -9,7 +9,7 @@ rm(list=ls())
 
 # Load in combined cohort (NB may need to update cohort names if the files are updated)
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/26112026_combined_ckd_cohort_dm.Rda")
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/07122026_combined_ckd_cohort.Rda")
 combined_2024 <- get(loaded_file[1])
 
 today <- format(Sys.Date(), "%d%m%Y")
@@ -87,15 +87,6 @@ summary_data <- combined_summary %>%
 
     # Missing dm_at_index denotes no diabetes in the merged cohort.
     diabetes_present = coalesce(dm_at_index == 1, FALSE),
-    diabetes_duration_group = case_when(
-      !diabetes_present ~ "No diabetes",
-      TRUE ~ as.character(cut(
-        dm_dur_all,
-        breaks = c(0, 10, 20, 30, Inf),
-        labels = c("0–<10", "10–<20", "20–<30", "30+"),
-        right = FALSE
-      ))
-    ),
 
     imd_numeric = as.numeric(as.character(imd_decile)),
 
@@ -192,26 +183,62 @@ group_statistics <- summary_data %>%
     `Never smoker` =
       n_percent(never_smoker),
 
+    `Alcohol: None` =
+      n_percent(alcohol_cat %in% "None"),
+
+    `Alcohol: Within limits` =
+      n_percent(alcohol_cat %in% "Within limits"),
+
+    `Alcohol: Excess` =
+      n_percent(alcohol_cat %in% "Excess"),
+
+    `Alcohol: Harmful` =
+      n_percent(alcohol_cat %in% "Harmful"),
+
     `Hypertension` =
       n_percent(hypertension_present),
+
+    `Hearing impairment` =
+      n_percent(pre_index_date_efi_hearing_impairment %in% "1"),
+
+    `Visual impairment` =
+      n_percent(pre_index_date_efi_visual_impairment %in% "1"),
+
+    `Stroke/TIA` =
+      n_percent(pre_index_date_stroke_tia %in% 1L),
+
+    `High LDL` =
+      n_percent(high_ldl_combined %in% 1L),
+
+    `Traumatic brain injury` =
+      n_percent(pre_index_date_tbi %in% 1L),
+
+    `Depression` =
+      n_percent(pre_index_date_depression_all %in% 1L),
+
+    `Mean pre-index non-HDL cholesterol (SD)` =
+      mean_sd(prenonhdlcholesterol),
 
     `Diabetes n (%)` =
       n_percent(diabetes_present),
 
     `No diabetes` =
-      n_percent(!diabetes_present),
+      n_percent(diabetes_duration_cat %in% "No diabetes"),
 
-    `Diabetes duration 0–<10 years` =
-      n_percent(diabetes_duration_group %in% "0–<10"),
+    `Diabetes duration 0-2 years` =
+      n_percent(diabetes_duration_cat %in% "0-2"),
 
-    `Diabetes duration 10–<20 years` =
-      n_percent(diabetes_duration_group %in% "10–<20"),
+    `Diabetes duration 2-5 years` =
+      n_percent(diabetes_duration_cat %in% "2-5"),
 
-    `Diabetes duration 20–<30 years` =
-      n_percent(diabetes_duration_group %in% "20–<30"),
+    `Diabetes duration 5-10 years` =
+      n_percent(diabetes_duration_cat %in% "5-10"),
 
-    `Diabetes duration 30+ years` =
-      n_percent(diabetes_duration_group %in% "30+"),
+    `Diabetes duration 10-20 years` =
+      n_percent(diabetes_duration_cat %in% "10-20"),
+
+    `Diabetes duration 20+ years` =
+      n_percent(diabetes_duration_cat %in% "20+"),
 
     `IMD decile 1–2` =
       n_percent(imd_group == "1–2"),
@@ -263,7 +290,15 @@ summary_table <- group_statistics %>%
     `Male`,
     `White ethnicity`,
     `Never smoker`,
+    starts_with("Alcohol: "),
     `Hypertension`,
+    `Hearing impairment`,
+    `Visual impairment`,
+    `Stroke/TIA`,
+    `High LDL`,
+    `Traumatic brain injury`,
+    `Depression`,
+    `Mean pre-index non-HDL cholesterol (SD)`,
     `Diabetes n (%)`,
     `No diabetes`,
     starts_with("Diabetes duration"),
@@ -301,7 +336,9 @@ missing_data_table <- summary_data %>%
     missing_ethnicity = sum(is.na(white)),
     missing_smoking = sum(is.na(never_smoker)),
     missing_or_invalid_duration_among_diabetes =
-      sum(diabetes_present & is.na(diabetes_duration_group)),
+      sum(diabetes_present & is.na(diabetes_duration_cat)),
+    missing_alcohol_cat = sum(is.na(alcohol_cat)),
+    missing_prenonhdlcholesterol = sum(is.na(prenonhdlcholesterol)),
     missing_imd = sum(is.na(imd_group)),
     missing_follow_up = sum(is.na(follow_up_years)),
     .groups = "drop"

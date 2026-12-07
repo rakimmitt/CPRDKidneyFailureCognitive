@@ -12,10 +12,10 @@ library(ggplot2)
 
 # Load in both cohorts - NB may need to update cohort names if the files are updated
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/02122026_matched_ckd_cohort_dm.Rda")
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/05122026_matched_ckd_cohort_dm.Rda")
 diabetes_2024 <- get(loaded_file[1])
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/02122026_matched_ckd_cohort_nondm.Rda")
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/05122026_matched_ckd_cohort_nondm.Rda")
 nondiabetes_2024 <- get(loaded_file[1])
 
 today <- format(Sys.Date(), "%d%m%Y")
@@ -193,7 +193,8 @@ conditions <- c(
   "tuberculosis",
   "urti",
   "uti",
-  "vascular_dementia"
+  "vascular_dementia",
+  "depression_all"
   )
 
 condition_columns <- c(
@@ -472,10 +473,33 @@ combined_2024 <- combined_2024 %>%
       coalesce(prehdldatediff, pretotalcholesteroldatediff),
       NA
     ),
+    
+    highnonhdlcholesterol = as.integer(prenonhdlcholesterol >= 4.0),
 
-    highnonhdlcholesterol = as.integer(prenonhdlcholesterol >= 4.0)
+    high_ldl_combined = as.integer(
+      highnonhdlcholesterol %in% 1L |
+      pre_index_date_highldl %in% 1L
+    )
   ) %>%
   select(-same_lipid_date)
+
+# Ensure alcohol_cat is factored and create a binary variable for missing alcohol data, as well as an unordered factor for the models
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    alcohol_missing = as.integer(is.na(alcohol_cat) | alcohol_cat == "Missing"),
+    alcohol_cat = factor(
+      if_else(alcohol_missing == 1L, "Missing", as.character(alcohol_cat)),
+      levels = c("None", "Within limits", "Excess", "Harmful", "Missing")
+    )
+  )
+
+# Create stroke/TIA composition
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    pre_index_date_stroke_tia = as.integer(pre_index_date_stroke == 1L | pre_index_date_tia == 1L)
+  )
 
 # Save dataset with today's date in the filename for version control
 

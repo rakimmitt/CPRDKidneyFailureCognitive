@@ -114,7 +114,8 @@ comorbids <- c("acutepancreatitis",
                "respiratorytractinfection",
                "highldl",
                "tbi",
-               "rdd"
+               "rdd",
+               "depression_all"
 )
 
 ############################################################################################
@@ -128,7 +129,8 @@ analysis = cprd$analysis("all_patid")
 
 for (i in comorbids) {
   
-  if (!i %in% c("highldl",
+  if (!i %in% c("depression_all",
+               "highldl",
                "tbi",
                "alldementia",
                "alzheimers",
