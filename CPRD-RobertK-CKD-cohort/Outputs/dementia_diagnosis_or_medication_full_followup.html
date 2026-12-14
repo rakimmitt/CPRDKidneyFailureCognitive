@@ -509,7 +509,7 @@ Table&nbsp;2: Missing data from baseline table
 </section>
 <section id="model-2.-adjusted-for-sociodemographic-factors" class="level4">
 <h4 class="anchored" data-anchor-id="model-2.-adjusted-for-sociodemographic-factors">Model 2. Adjusted for sociodemographic factors</h4>
-<p>Adjustment included age at index, gender, ethnicity and IMD decile.</p>
+<p>Adjustment included age at index, gender, ethnicity and IMD quintile.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -582,7 +582,7 @@ Table&nbsp;2: Missing data from baseline table
 </section>
 <section id="model-3.-adjusted-for-dementia-risk-factors" class="level4">
 <h4 class="anchored" data-anchor-id="model-3.-adjusted-for-dementia-risk-factors">Model 3. Adjusted for dementia risk factors</h4>
-<p>Adjustment included hypertension, hearing impairment, visual impairment, stroke or TIA, alcohol category, smoking, diabetes duration, depression, traumatic brain injury and the composite lipid indicator (elevated non-HDL cholesterol or a recorded high-LDL label).</p>
+<p>Adjustment included age, hypertension, hearing impairment, visual impairment, stroke or TIA, alcohol category, smoking, diabetes duration, depression, traumatic brain injury and the composite lipid indicator (elevated non-HDL cholesterol or a recorded high-LDL label).</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -660,12 +660,12 @@ Table&nbsp;2: Missing data from baseline table
 <td style="text-align: left;">&lt; 0.001</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Heavy smoker (vs never)</td>
+<td style="text-align: left;">Moderate smoker (vs never)</td>
 <td style="text-align: left;">1.30 (1.06 to 1.60)</td>
 <td style="text-align: left;">0.01140</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Current smoker (vs never)</td>
+<td style="text-align: left;">Heavy smoker (vs never)</td>
 <td style="text-align: left;">1.43 (1.08 to 1.88)</td>
 <td style="text-align: left;">0.01243</td>
 </tr>
@@ -843,12 +843,12 @@ Table&nbsp;2: Missing data from baseline table
 <td style="text-align: left;">&lt; 0.001</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Heavy smoker (vs never)</td>
+<td style="text-align: left;">Moderate smoker (vs never)</td>
 <td style="text-align: left;">1.27 (1.04 to 1.56)</td>
 <td style="text-align: left;">0.02155</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Current smoker (vs never)</td>
+<td style="text-align: left;">Heavy smoker (vs never)</td>
 <td style="text-align: left;">1.40 (1.06 to 1.84)</td>
 <td style="text-align: left;">0.01728</td>
 </tr>
@@ -1095,6 +1095,1599 @@ Table&nbsp;2: Missing data from baseline table
 </div>
 </div>
 </div>
+</section>
+</section>
+<section id="dementia-subtypes" class="level2">
+<h2 class="anchored" data-anchor-id="dementia-subtypes">Dementia subtypes</h2>
+<p>Each analysis follows patients to the first recorded diagnosis of the named subtype, death or the end of follow-up. A diagnosis of another subtype allows follow-up to continue. A patient-index record can therefore contribute an event to both analyses. Dementia prescriptions alone do not count as subtype events.</p>
+<p>The Kaplan–Meier curves treat death as censoring. The Aalen–Johansen curves treat death as a competing event. The Cox models use the same adjustment sets as the all-dementia analysis above.</p>
+<section id="alzheimers-dementia" class="level3">
+<h3 class="anchored" data-anchor-id="alzheimers-dementia">Alzheimer’s dementia</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 16%">
+<col style="width: 7%">
+<col style="width: 17%">
+<col style="width: 29%">
+<col style="width: 8%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sample</th>
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Records</th>
+<th style="text-align: right;">Subtype diagnoses</th>
+<th style="text-align: right;">Death before subtype diagnosis</th>
+<th style="text-align: right;">Censored</th>
+<th style="text-align: right;">All deaths</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cox models</td>
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">401999</td>
+<td style="text-align: right;">15537</td>
+<td style="text-align: right;">105686</td>
+<td style="text-align: right;">280776</td>
+<td style="text-align: right;">111585</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cox models</td>
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">100233</td>
+<td style="text-align: right;">2261</td>
+<td style="text-align: right;">51801</td>
+<td style="text-align: right;">46171</td>
+<td style="text-align: right;">52990</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plots</td>
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">402165</td>
+<td style="text-align: right;">15540</td>
+<td style="text-align: right;">105737</td>
+<td style="text-align: right;">280888</td>
+<td style="text-align: right;">111637</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plots</td>
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">100305</td>
+<td style="text-align: right;">2263</td>
+<td style="text-align: right;">51840</td>
+<td style="text-align: right;">46202</td>
+<td style="text-align: right;">53030</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="kaplanmeier" class="level4">
+<h4 class="anchored" data-anchor-id="kaplanmeier">Kaplan–Meier</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Years</th>
+<th style="text-align: right;">Records at risk</th>
+<th style="text-align: left;">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">343572</td>
+<td style="text-align: left;">0.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">166173</td>
+<td style="text-align: left;">3.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">48445</td>
+<td style="text-align: left;">8.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">76889</td>
+<td style="text-align: left;">0.5%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25364</td>
+<td style="text-align: left;">3.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5131</td>
+<td style="text-align: left;">6.8%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="cumulative-incidence-with-death-as-a-competing-event" class="level4">
+<h4 class="anchored" data-anchor-id="cumulative-incidence-with-death-as-a-competing-event">Cumulative incidence with death as a competing event</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Years</th>
+<th style="text-align: right;">Records at risk</th>
+<th style="text-align: left;">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">343572</td>
+<td style="text-align: left;">0.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">166173</td>
+<td style="text-align: left;">3.2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">48445</td>
+<td style="text-align: left;">6.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">76889</td>
+<td style="text-align: left;">0.4%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25364</td>
+<td style="text-align: left;">2.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5131</td>
+<td style="text-align: left;">3.4%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="cause-specific-cox-models" class="level4">
+<h4 class="anchored" data-anchor-id="cause-specific-cox-models">Cause-specific Cox models</h4>
+<section id="unadjusted" class="level5">
+<h5 class="anchored" data-anchor-id="unadjusted">Unadjusted</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">0.86 (0.82 to 0.90)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="exploratory-model" class="level5">
+<h5 class="anchored" data-anchor-id="exploratory-model">Exploratory model</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">0.89 (0.84 to 0.93)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.10 (1.09 to 1.10)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hypertension</td>
+<td style="text-align: left;">0.91 (0.87 to 0.94)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sociodemographic-factors" class="level5">
+<h5 class="anchored" data-anchor-id="sociodemographic-factors">Sociodemographic factors</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">0.86 (0.83 to 0.91)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.09 (1.09 to 1.10)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Female (vs male)</td>
+<td style="text-align: left;">1.11 (1.07 to 1.15)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">South Asian (vs White)</td>
+<td style="text-align: left;">0.71 (0.63 to 0.80)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Black (vs White)</td>
+<td style="text-align: left;">1.17 (1.04 to 1.33)</td>
+<td style="text-align: left;">0.01216</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other ethnicity (vs White)</td>
+<td style="text-align: left;">0.57 (0.38 to 0.85)</td>
+<td style="text-align: left;">0.00596</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mixed ethnicity (vs White)</td>
+<td style="text-align: left;">1.09 (0.76 to 1.58)</td>
+<td style="text-align: left;">0.63673</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing ethnicity (vs White)</td>
+<td style="text-align: left;">0.68 (0.44 to 1.03)</td>
+<td style="text-align: left;">0.06599</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">IMD quintile (per quintile increase)</td>
+<td style="text-align: left;">1.03 (1.01 to 1.04)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-33-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="age-and-dementia-risk-factors" class="level5">
+<h5 class="anchored" data-anchor-id="age-and-dementia-risk-factors">Age and dementia risk factors</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 28%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">0.86 (0.82 to 0.91)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.10 (1.09 to 1.10)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hypertension</td>
+<td style="text-align: left;">0.88 (0.85 to 0.91)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hearing impairment</td>
+<td style="text-align: left;">1.02 (0.98 to 1.06)</td>
+<td style="text-align: left;">0.40058</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Visual impairment</td>
+<td style="text-align: left;">1.02 (0.98 to 1.06)</td>
+<td style="text-align: left;">0.27545</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Previous stroke or TIA</td>
+<td style="text-align: left;">0.91 (0.86 to 0.97)</td>
+<td style="text-align: left;">0.00175</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol use within recommended limits (vs none)</td>
+<td style="text-align: left;">0.99 (0.93 to 1.05)</td>
+<td style="text-align: left;">0.74481</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol use above recommended limits (vs none)</td>
+<td style="text-align: left;">0.95 (0.88 to 1.03)</td>
+<td style="text-align: left;">0.25824</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Previous harmful alcohol use (vs none)</td>
+<td style="text-align: left;">0.95 (0.82 to 1.11)</td>
+<td style="text-align: left;">0.53154</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing alcohol use (vs none)</td>
+<td style="text-align: left;">0.91 (0.85 to 0.98)</td>
+<td style="text-align: left;">0.00812</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ex-smoker (vs never)</td>
+<td style="text-align: left;">1.03 (0.99 to 1.08)</td>
+<td style="text-align: left;">0.09702</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Light smoker (vs never)</td>
+<td style="text-align: left;">0.98 (0.92 to 1.05)</td>
+<td style="text-align: left;">0.60735</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Moderate smoker (vs never)</td>
+<td style="text-align: left;">0.90 (0.61 to 1.31)</td>
+<td style="text-align: left;">0.57755</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Heavy smoker (vs never)</td>
+<td style="text-align: left;">0.84 (0.47 to 1.48)</td>
+<td style="text-align: left;">0.53740</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Missing smoking status (vs never)</td>
+<td style="text-align: left;">0.91 (0.84 to 0.97)</td>
+<td style="text-align: left;">0.00723</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 0-2 years (vs no diabetes)</td>
+<td style="text-align: left;">0.87 (0.80 to 0.96)</td>
+<td style="text-align: left;">0.00352</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 2-5 years (vs no diabetes)</td>
+<td style="text-align: left;">0.91 (0.84 to 0.98)</td>
+<td style="text-align: left;">0.00875</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 5-10 years (vs no diabetes)</td>
+<td style="text-align: left;">1.00 (0.94 to 1.07)</td>
+<td style="text-align: left;">0.89344</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 10-20 years (vs no diabetes)</td>
+<td style="text-align: left;">1.11 (1.05 to 1.18)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 20+ years (vs no diabetes)</td>
+<td style="text-align: left;">1.26 (1.14 to 1.38)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">History of depression</td>
+<td style="text-align: left;">1.32 (1.26 to 1.38)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">History of traumatic brain injury</td>
+<td style="text-align: left;">1.04 (0.87 to 1.26)</td>
+<td style="text-align: left;">0.64681</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">High LDL cholesterol</td>
+<td style="text-align: left;">1.06 (1.02 to 1.10)</td>
+<td style="text-align: left;">0.00122</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-35-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="fully-adjusted" class="level5">
+<h5 class="anchored" data-anchor-id="fully-adjusted">Fully adjusted</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 28%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">0.86 (0.82 to 0.90)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.10 (1.09 to 1.10)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Female (vs male)</td>
+<td style="text-align: left;">1.11 (1.07 to 1.16)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">South Asian (vs White)</td>
+<td style="text-align: left;">0.69 (0.61 to 0.78)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Black (vs White)</td>
+<td style="text-align: left;">1.17 (1.03 to 1.33)</td>
+<td style="text-align: left;">0.01301</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other ethnicity (vs White)</td>
+<td style="text-align: left;">0.58 (0.39 to 0.86)</td>
+<td style="text-align: left;">0.00749</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mixed ethnicity (vs White)</td>
+<td style="text-align: left;">1.07 (0.74 to 1.55)</td>
+<td style="text-align: left;">0.70447</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing ethnicity (vs White)</td>
+<td style="text-align: left;">0.71 (0.47 to 1.08)</td>
+<td style="text-align: left;">0.10763</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">IMD quintile (per quintile increase)</td>
+<td style="text-align: left;">1.02 (1.01 to 1.04)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hypertension</td>
+<td style="text-align: left;">0.87 (0.84 to 0.91)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hearing impairment</td>
+<td style="text-align: left;">1.03 (0.99 to 1.07)</td>
+<td style="text-align: left;">0.21410</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Visual impairment</td>
+<td style="text-align: left;">1.02 (0.98 to 1.06)</td>
+<td style="text-align: left;">0.36227</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Previous stroke or TIA</td>
+<td style="text-align: left;">0.92 (0.86 to 0.97)</td>
+<td style="text-align: left;">0.00294</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol use within recommended limits (vs none)</td>
+<td style="text-align: left;">1.00 (0.94 to 1.06)</td>
+<td style="text-align: left;">0.94247</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol use above recommended limits (vs none)</td>
+<td style="text-align: left;">0.96 (0.89 to 1.05)</td>
+<td style="text-align: left;">0.37730</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Previous harmful alcohol use (vs none)</td>
+<td style="text-align: left;">0.97 (0.84 to 1.13)</td>
+<td style="text-align: left;">0.73057</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Missing alcohol use (vs none)</td>
+<td style="text-align: left;">0.92 (0.86 to 0.99)</td>
+<td style="text-align: left;">0.01761</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ex-smoker (vs never)</td>
+<td style="text-align: left;">1.05 (1.01 to 1.09)</td>
+<td style="text-align: left;">0.02598</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Light smoker (vs never)</td>
+<td style="text-align: left;">0.98 (0.92 to 1.05)</td>
+<td style="text-align: left;">0.50928</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Moderate smoker (vs never)</td>
+<td style="text-align: left;">0.88 (0.60 to 1.29)</td>
+<td style="text-align: left;">0.52161</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Heavy smoker (vs never)</td>
+<td style="text-align: left;">0.82 (0.47 to 1.45)</td>
+<td style="text-align: left;">0.50413</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing smoking status (vs never)</td>
+<td style="text-align: left;">0.91 (0.85 to 0.98)</td>
+<td style="text-align: left;">0.00998</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 0-2 years (vs no diabetes)</td>
+<td style="text-align: left;">0.88 (0.81 to 0.96)</td>
+<td style="text-align: left;">0.00578</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 2-5 years (vs no diabetes)</td>
+<td style="text-align: left;">0.91 (0.85 to 0.98)</td>
+<td style="text-align: left;">0.01472</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 5-10 years (vs no diabetes)</td>
+<td style="text-align: left;">1.02 (0.96 to 1.08)</td>
+<td style="text-align: left;">0.61874</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 10-20 years (vs no diabetes)</td>
+<td style="text-align: left;">1.14 (1.07 to 1.21)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 20+ years (vs no diabetes)</td>
+<td style="text-align: left;">1.30 (1.18 to 1.44)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">History of depression</td>
+<td style="text-align: left;">1.29 (1.23 to 1.35)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">History of traumatic brain injury</td>
+<td style="text-align: left;">1.05 (0.88 to 1.27)</td>
+<td style="text-align: left;">0.58299</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">High LDL cholesterol</td>
+<td style="text-align: left;">1.06 (1.02 to 1.10)</td>
+<td style="text-align: left;">0.00164</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-37-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="proportional-hazards-check-for-the-fully-adjusted-model" class="level4">
+<h4 class="anchored" data-anchor-id="proportional-hazards-check-for-the-fully-adjusted-model">Proportional-hazards check for the fully adjusted model</h4>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Chi-squared</th>
+<th style="text-align: right;">df</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">is_case</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.44081</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">index_date_age</td>
+<td style="text-align: right;">6.16</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.01309</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">gender</td>
+<td style="text-align: right;">3.65</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.05602</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ethnicity_5cat</td>
+<td style="text-align: right;">19.85</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">0.00133</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">imd_quintile</td>
+<td style="text-align: right;">3.65</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.05597</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_hypertension</td>
+<td style="text-align: right;">7.31</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.00688</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_efi_hearing_impairment</td>
+<td style="text-align: right;">3.42</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.06422</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_efi_visual_impairment</td>
+<td style="text-align: right;">5.89</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.01524</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_stroke_tia</td>
+<td style="text-align: right;">9.85</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.00170</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alcohol_cat</td>
+<td style="text-align: right;">8.40</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">0.07793</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">smoking_cat_for_model</td>
+<td style="text-align: right;">12.37</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">0.03008</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">diabetes_duration_cat</td>
+<td style="text-align: right;">28.91</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_depression_all</td>
+<td style="text-align: right;">6.06</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.01381</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_tbi</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.68892</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">high_ldl_combined</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.97243</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GLOBAL</td>
+<td style="text-align: right;">104.38</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-39-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Alzheimer’s dementia – estimated effect of advanced CKD over time with approximate 95% confidence bands.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="vascular-dementia" class="level3">
+<h3 class="anchored" data-anchor-id="vascular-dementia">Vascular dementia</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 16%">
+<col style="width: 7%">
+<col style="width: 17%">
+<col style="width: 29%">
+<col style="width: 8%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sample</th>
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Records</th>
+<th style="text-align: right;">Subtype diagnoses</th>
+<th style="text-align: right;">Death before subtype diagnosis</th>
+<th style="text-align: right;">Censored</th>
+<th style="text-align: right;">All deaths</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cox models</td>
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">401999</td>
+<td style="text-align: right;">12007</td>
+<td style="text-align: right;">105847</td>
+<td style="text-align: right;">284145</td>
+<td style="text-align: right;">111585</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cox models</td>
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">100233</td>
+<td style="text-align: right;">2801</td>
+<td style="text-align: right;">51365</td>
+<td style="text-align: right;">46067</td>
+<td style="text-align: right;">52990</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plots</td>
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">402165</td>
+<td style="text-align: right;">12012</td>
+<td style="text-align: right;">105894</td>
+<td style="text-align: right;">284259</td>
+<td style="text-align: right;">111637</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plots</td>
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">100305</td>
+<td style="text-align: right;">2804</td>
+<td style="text-align: right;">51403</td>
+<td style="text-align: right;">46098</td>
+<td style="text-align: right;">53030</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="kaplanmeier-1" class="level4">
+<h4 class="anchored" data-anchor-id="kaplanmeier-1">Kaplan–Meier</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-41-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Years</th>
+<th style="text-align: right;">Records at risk</th>
+<th style="text-align: left;">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">343844</td>
+<td style="text-align: left;">0.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">167524</td>
+<td style="text-align: left;">3.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">49114</td>
+<td style="text-align: left;">6.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">76853</td>
+<td style="text-align: left;">0.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25330</td>
+<td style="text-align: left;">4.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5114</td>
+<td style="text-align: left;">8.0%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="cumulative-incidence-with-death-as-a-competing-event-1" class="level4">
+<h4 class="anchored" data-anchor-id="cumulative-incidence-with-death-as-a-competing-event-1">Cumulative incidence with death as a competing event</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-42-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Years</th>
+<th style="text-align: right;">Records at risk</th>
+<th style="text-align: left;">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">343844</td>
+<td style="text-align: left;">0.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">167524</td>
+<td style="text-align: left;">2.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">49114</td>
+<td style="text-align: left;">4.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">76853</td>
+<td style="text-align: left;">0.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25330</td>
+<td style="text-align: left;">2.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5114</td>
+<td style="text-align: left;">4.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="cause-specific-cox-models-1" class="level4">
+<h4 class="anchored" data-anchor-id="cause-specific-cox-models-1">Cause-specific Cox models</h4>
+<section id="unadjusted-1" class="level5">
+<h5 class="anchored" data-anchor-id="unadjusted-1">Unadjusted</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.36 (1.31 to 1.43)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-44-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="exploratory-model-1" class="level5">
+<h5 class="anchored" data-anchor-id="exploratory-model-1">Exploratory model</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.32 (1.26 to 1.38)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.09 (1.09 to 1.09)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hypertension</td>
+<td style="text-align: left;">1.22 (1.17 to 1.28)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-46-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sociodemographic-factors-1" class="level5">
+<h5 class="anchored" data-anchor-id="sociodemographic-factors-1">Sociodemographic factors</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.37 (1.31 to 1.43)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.09 (1.09 to 1.10)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Female (vs male)</td>
+<td style="text-align: left;">0.93 (0.89 to 0.97)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">South Asian (vs White)</td>
+<td style="text-align: left;">0.86 (0.76 to 0.96)</td>
+<td style="text-align: left;">0.00902</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Black (vs White)</td>
+<td style="text-align: left;">1.12 (0.98 to 1.28)</td>
+<td style="text-align: left;">0.08547</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other ethnicity (vs White)</td>
+<td style="text-align: left;">0.47 (0.30 to 0.73)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mixed ethnicity (vs White)</td>
+<td style="text-align: left;">0.98 (0.66 to 1.45)</td>
+<td style="text-align: left;">0.92893</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing ethnicity (vs White)</td>
+<td style="text-align: left;">0.59 (0.36 to 0.96)</td>
+<td style="text-align: left;">0.03237</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">IMD quintile (per quintile increase)</td>
+<td style="text-align: left;">1.08 (1.07 to 1.10)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-48-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="age-and-dementia-risk-factors-1" class="level5">
+<h5 class="anchored" data-anchor-id="age-and-dementia-risk-factors-1">Age and dementia risk factors</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 28%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.22 (1.16 to 1.27)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.09 (1.09 to 1.10)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hypertension</td>
+<td style="text-align: left;">1.08 (1.04 to 1.14)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hearing impairment</td>
+<td style="text-align: left;">1.05 (1.01 to 1.10)</td>
+<td style="text-align: left;">0.02601</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Visual impairment</td>
+<td style="text-align: left;">1.05 (1.01 to 1.09)</td>
+<td style="text-align: left;">0.02636</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Previous stroke or TIA</td>
+<td style="text-align: left;">2.30 (2.19 to 2.41)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol use within recommended limits (vs none)</td>
+<td style="text-align: left;">0.94 (0.88 to 1.00)</td>
+<td style="text-align: left;">0.04190</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol use above recommended limits (vs none)</td>
+<td style="text-align: left;">0.89 (0.81 to 0.97)</td>
+<td style="text-align: left;">0.00927</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Previous harmful alcohol use (vs none)</td>
+<td style="text-align: left;">1.27 (1.11 to 1.46)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing alcohol use (vs none)</td>
+<td style="text-align: left;">0.98 (0.91 to 1.05)</td>
+<td style="text-align: left;">0.58893</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ex-smoker (vs never)</td>
+<td style="text-align: left;">1.10 (1.05 to 1.15)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Light smoker (vs never)</td>
+<td style="text-align: left;">1.28 (1.19 to 1.36)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Moderate smoker (vs never)</td>
+<td style="text-align: left;">1.42 (0.99 to 2.05)</td>
+<td style="text-align: left;">0.05872</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Heavy smoker (vs never)</td>
+<td style="text-align: left;">2.00 (1.31 to 3.05)</td>
+<td style="text-align: left;">0.00134</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Missing smoking status (vs never)</td>
+<td style="text-align: left;">0.86 (0.78 to 0.94)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 0-2 years (vs no diabetes)</td>
+<td style="text-align: left;">1.01 (0.92 to 1.12)</td>
+<td style="text-align: left;">0.82315</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 2-5 years (vs no diabetes)</td>
+<td style="text-align: left;">1.07 (0.98 to 1.16)</td>
+<td style="text-align: left;">0.11369</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 5-10 years (vs no diabetes)</td>
+<td style="text-align: left;">1.33 (1.25 to 1.42)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 10-20 years (vs no diabetes)</td>
+<td style="text-align: left;">1.49 (1.40 to 1.58)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 20+ years (vs no diabetes)</td>
+<td style="text-align: left;">1.57 (1.43 to 1.72)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">History of depression</td>
+<td style="text-align: left;">1.30 (1.23 to 1.36)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">History of traumatic brain injury</td>
+<td style="text-align: left;">1.32 (1.10 to 1.57)</td>
+<td style="text-align: left;">0.00272</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">High LDL cholesterol</td>
+<td style="text-align: left;">1.11 (1.07 to 1.16)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-50-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="fully-adjusted-1" class="level5">
+<h5 class="anchored" data-anchor-id="fully-adjusted-1">Fully adjusted</h5>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 28%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.22 (1.16 to 1.27)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.09 (1.09 to 1.10)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Female (vs male)</td>
+<td style="text-align: left;">0.97 (0.93 to 1.01)</td>
+<td style="text-align: left;">0.17891</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">South Asian (vs White)</td>
+<td style="text-align: left;">0.78 (0.69 to 0.88)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Black (vs White)</td>
+<td style="text-align: left;">1.05 (0.92 to 1.20)</td>
+<td style="text-align: left;">0.46985</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other ethnicity (vs White)</td>
+<td style="text-align: left;">0.50 (0.32 to 0.77)</td>
+<td style="text-align: left;">0.00182</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mixed ethnicity (vs White)</td>
+<td style="text-align: left;">0.93 (0.62 to 1.37)</td>
+<td style="text-align: left;">0.70033</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing ethnicity (vs White)</td>
+<td style="text-align: left;">0.70 (0.43 to 1.14)</td>
+<td style="text-align: left;">0.14800</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">IMD quintile (per quintile increase)</td>
+<td style="text-align: left;">1.06 (1.05 to 1.08)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hypertension</td>
+<td style="text-align: left;">1.08 (1.03 to 1.13)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hearing impairment</td>
+<td style="text-align: left;">1.05 (1.01 to 1.10)</td>
+<td style="text-align: left;">0.02874</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Visual impairment</td>
+<td style="text-align: left;">1.05 (1.01 to 1.10)</td>
+<td style="text-align: left;">0.02099</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Previous stroke or TIA</td>
+<td style="text-align: left;">2.29 (2.18 to 2.40)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol use within recommended limits (vs none)</td>
+<td style="text-align: left;">0.94 (0.88 to 1.00)</td>
+<td style="text-align: left;">0.04311</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol use above recommended limits (vs none)</td>
+<td style="text-align: left;">0.88 (0.81 to 0.96)</td>
+<td style="text-align: left;">0.00495</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Previous harmful alcohol use (vs none)</td>
+<td style="text-align: left;">1.25 (1.09 to 1.43)</td>
+<td style="text-align: left;">0.00177</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Missing alcohol use (vs none)</td>
+<td style="text-align: left;">0.99 (0.92 to 1.07)</td>
+<td style="text-align: left;">0.80610</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ex-smoker (vs never)</td>
+<td style="text-align: left;">1.08 (1.03 to 1.13)</td>
+<td style="text-align: left;">0.00100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Light smoker (vs never)</td>
+<td style="text-align: left;">1.24 (1.16 to 1.33)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Moderate smoker (vs never)</td>
+<td style="text-align: left;">1.37 (0.95 to 1.97)</td>
+<td style="text-align: left;">0.09522</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Heavy smoker (vs never)</td>
+<td style="text-align: left;">1.92 (1.26 to 2.93)</td>
+<td style="text-align: left;">0.00242</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing smoking status (vs never)</td>
+<td style="text-align: left;">0.86 (0.79 to 0.94)</td>
+<td style="text-align: left;">0.00115</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 0-2 years (vs no diabetes)</td>
+<td style="text-align: left;">1.01 (0.91 to 1.11)</td>
+<td style="text-align: left;">0.88935</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 2-5 years (vs no diabetes)</td>
+<td style="text-align: left;">1.06 (0.98 to 1.15)</td>
+<td style="text-align: left;">0.13999</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 5-10 years (vs no diabetes)</td>
+<td style="text-align: left;">1.32 (1.24 to 1.41)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 10-20 years (vs no diabetes)</td>
+<td style="text-align: left;">1.49 (1.40 to 1.58)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 20+ years (vs no diabetes)</td>
+<td style="text-align: left;">1.58 (1.44 to 1.74)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">History of depression</td>
+<td style="text-align: left;">1.29 (1.23 to 1.36)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">History of traumatic brain injury</td>
+<td style="text-align: left;">1.31 (1.10 to 1.57)</td>
+<td style="text-align: left;">0.00299</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">High LDL cholesterol</td>
+<td style="text-align: left;">1.11 (1.07 to 1.16)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-52-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="proportional-hazards-check-for-the-fully-adjusted-model-1" class="level4">
+<h4 class="anchored" data-anchor-id="proportional-hazards-check-for-the-fully-adjusted-model-1">Proportional-hazards check for the fully adjusted model</h4>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Chi-squared</th>
+<th style="text-align: right;">df</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">is_case</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.37174</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">index_date_age</td>
+<td style="text-align: right;">3.77</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.05214</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">gender</td>
+<td style="text-align: right;">1.51</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.21869</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ethnicity_5cat</td>
+<td style="text-align: right;">4.49</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">0.48133</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">imd_quintile</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.92829</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_hypertension</td>
+<td style="text-align: right;">3.52</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.06080</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_efi_hearing_impairment</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.98097</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_efi_visual_impairment</td>
+<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.29630</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_stroke_tia</td>
+<td style="text-align: right;">45.45</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alcohol_cat</td>
+<td style="text-align: right;">3.47</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">0.48183</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">smoking_cat_for_model</td>
+<td style="text-align: right;">5.71</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">0.33537</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">diabetes_duration_cat</td>
+<td style="text-align: right;">35.78</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_depression_all</td>
+<td style="text-align: right;">8.25</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.00407</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_tbi</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.78225</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">high_ldl_combined</td>
+<td style="text-align: right;">2.48</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.11527</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GLOBAL</td>
+<td style="text-align: right;">116.36</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-54-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Vascular dementia – estimated effect of advanced CKD over time with approximate 95% confidence bands.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
 </section>
 </section>
 <section id="jetsam" class="level2">

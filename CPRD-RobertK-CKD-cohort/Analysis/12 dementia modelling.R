@@ -5,7 +5,7 @@ library(survival)
 # Preferences - may need to change input file when dataset updated
 
 endpoint <- "diagnosis_or_medication" # use either (dementia) "diagnosis_only" or "diagnosis_or_medication"
-max_follow_up_years <- Inf
+max_follow_up_years <- Inf # use Inf for full follow-up, or a finite number of years
 output_suffix <- if (is.infinite(max_follow_up_years)) {"_full_followup"} else {paste0("_", max_follow_up_years, "y")}
 cohort_file <- "C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/07122026_combined_ckd_cohort.Rda"
 output_dir <- "C:/Users/rk535/OneDrive/1 - PhD/Data Science/CPRD/Github clone/CPRDKidneyFailureCognitive/CPRD-RobertK-CKD-cohort/Outputs/R tables"
