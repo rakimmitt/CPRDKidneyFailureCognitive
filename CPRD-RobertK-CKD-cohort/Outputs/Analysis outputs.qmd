@@ -1,12 +1,32 @@
 ---
-title: "Baseline table"
+title: "Dementia incidence and mortality in advanced CKD"
 format: html
 echo: false
+params:
+  report_endpoint: "diagnosis_or_medication"
+  report_suffix: "_Inf"
 ---
 
-## Baseline characteristics
+### Introduction
 
-Here is the baseline characteristics table by advanced CKD and dementia status. The table is generated from the summary data saved in the RDS file at the end of 10 baseline characteristics updated.R.
+<!-- Numerous population-based studies have reported an assocation between chronic kidney disease (CKD) and dementia, including a previous CPRD analysis (Hiramatsu et al. 2019). Previous studies have focused on relatively mild CKD, or have looked at the correlation between dementia and eGFR as a continuous variable. This CPRD-based analysis focuses on adults with advanced CKD (CKD stage 4 or 5, e.g. eGFR <30 mL/min/1.73 m²) looking at dementia incidence and taking into account the competing risk of death. The analysis uses a cohort of patients with advanced CKD and matched controls. The matched controls had an eGFR above 60 at index and were matched on age, gender, diabetes status, ethnicity, and GP practice. 
+
+This summary shows baseline characteristics of the cohort, and the results of Kaplan–Meier and Cox regression analyses (unadjusted, and then various adjustments) for dementia incidence and all-cause mortality. -->
+
+<dl>
+  <dt>Multiple studies report association between CKD and dementia</dt>
+  <dd>- generally focusing on milder CKD/linear association with eGFR</dd>
+  <dt>This CPRD analysis specifically looks at advanced CKD</dt>
+  <dd>- e.g. CKD stage 4/5 (eGFR <30 mL/min/1.73m²)</dd>
+  <dt>Matched control cohort analysis</dt>
+  <dd>- controls with eGFR >60, matched for age, gender, diabetes status, ethnicity, and GP practice</dd>
+</dl>
+
+### Baseline characteristics
+
+Baseline characteristics by <b>advanced CKD</b> and <b>dementia</b> status. 
+
+<!-- The table is generated from the summary data saved in the RDS file at the end of 10 baseline characteristics updated.R. -->
 
 ```{r}
 #| label: tbl-baseline
@@ -40,38 +60,7 @@ readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\
   flextable::autofit()
 ```
 
-Concordance between dementia diagnosis and Alzheimer's medication prescription is reported in the table below.
-```{r}
-#| label: tbl-dementia-concordance
-#| tbl-cap: "Dementia Concordance"
-#| echo: false
-#| warning: false
-#| message: false
-
-# Filenames will be printed by 10 baseline characteristics upon saving table
-
-readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\07122026_dementia_concordance.rds") |>
-  flextable::flextable() |>
-  flextable::theme_booktabs() |>
-  flextable::autofit()
-```
-
-Concordance between hypertension diagnosis and anti-hypertensive medication prescription (ACEi, ARB, CCB, thiazide, K-sparing diuretics) is reported in the table below.
-
-```{r}
-#| label: tbl-hypertension-concordance
-#| tbl-cap: "Hypertension Concordance"
-#| echo: false
-#| warning: false
-#| message: false
-
-readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\07122026_hypertension_concordance.rds") |>
-  flextable::flextable() |>
-  flextable::theme_booktabs() |>
-  flextable::autofit()
-```
-
-## Dementia and mortality in advanced CKD
+### Dementia and mortality in advanced CKD
 
 ```{r}
 #| label: dementia-results-setup
@@ -79,12 +68,15 @@ readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\
 library(ggplot2)
 library(survival)
 
-# Choose a run already saved by dementia_modelling.R.
-report_endpoint <- "diagnosis_or_medication"  # or "diagnosis_only"
+# These outputs produced by 12 dementia_modelling.R:
+
+report_suffix <- params$report_suffix
+report_endpoint <- params$report_endpoint
 dementia_output_dir <- "C:/Users/rk535/OneDrive/1 - PhD/Data Science/CPRD/Github clone/CPRDKidneyFailureCognitive/CPRD-RobertK-CKD-cohort/Outputs/R tables"
 stopifnot(report_endpoint %in% c("diagnosis_or_medication", "diagnosis_only"))
 read_dementia <- function(name) {
-  path <- file.path(dementia_output_dir, paste0("dementia_", report_endpoint, "_", name, ".rds"))
+  filename <- paste0("dementia_", report_endpoint, "_", name, report_suffix, ".rds")
+  path <- file.path(dementia_output_dir, filename)
   if (!file.exists(path)) stop("Missing output: ", path, ". Run the modelling script for this endpoint.")
   readRDS(path)
 }
@@ -130,7 +122,7 @@ knitr::kable(dementia_counts, col.names = c(
 
 ### Dementia by CKD status (Kaplan–Meier)
 
-Death before dementia was treated as censoring. The vertical axis shows one minus the Kaplan–Meier estimate. In the curve tables, a dash indicates that no records in that group remained at risk at the stated time.
+Death before dementia was treated as censoring. The vertical axis shows one minus the Kaplan–Meier estimate.
 
 ```{r}
 #| echo: false
@@ -150,7 +142,7 @@ dementia_curve_table("km_death")
 
 ### Cumulative incidence of dementia with death as a competing event
 
-The Aalen–Johansen estimate shows the probability of a recorded dementia event before death. A dementia event recorded on the day of death was counted as dementia.
+The Aalen–Johansen estimate shows the probability of a recorded dementia event before death.
 
 ```{r}
 #| echo: false
@@ -176,9 +168,23 @@ dementia_hr_table("cox_unadjusted")
 print(read_dementia("cox_unadjusted_plot"))
 ```
 
+#### Model 1.5 - For playing around with
+
+```{r}
+#| echo: false
+dementia_hr_table("cox_for_modification")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 2
+print(read_dementia("cox_for_modification_plot"))
+```
+
 #### Model 2. Adjusted for sociodemographic factors
 
-Adjustment included age at index, gender, ethnicity and IMD decile.
+Adjustment included age at index, gender, ethnicity and IMD quintile.
 
 ```{r}
 #| echo: false
@@ -194,7 +200,7 @@ print(read_dementia("cox_sociodemographic_plot"))
 
 #### Model 3. Adjusted for dementia risk factors
 
-Adjustment included hypertension, hearing impairment, visual impairment, stroke or TIA, alcohol category, smoking, diabetes duration, depression, traumatic brain injury and the composite lipid indicator (elevated non-HDL cholesterol or a recorded high-LDL label).
+Adjustment included age, hypertension, hearing impairment, visual impairment, stroke or TIA, alcohol category, smoking, diabetes duration, depression, traumatic brain injury and the composite lipid indicator (elevated non-HDL cholesterol or a recorded high-LDL label).
 
 ```{r}
 #| echo: false
@@ -282,4 +288,302 @@ plot_ph_term("diabetes_duration_cat")
 #| echo: false
 #| fig-cap: "Scaled Schoenfeld residuals for pre-index depression in the full model."
 plot_ph_term("pre_index_date_depression_all")
+```
+
+## Dementia subtypes
+
+Each analysis follows patients to the first recorded diagnosis of the named subtype, death or the end of follow-up. A diagnosis of another subtype allows follow-up to continue. A patient-index record can therefore contribute an event to both analyses. Dementia prescriptions alone do not count as subtype events.
+
+The Kaplan–Meier curves treat death as censoring. The Aalen–Johansen curves treat death as a competing event. The Cox models use the same adjustment sets as the all-dementia analysis above.
+
+```{r}
+#| echo: false
+#| include: false
+subtype_counts <- function(prefix) {
+  x <- read_dementia(paste0(prefix, "_event_counts"))
+  x$is_case <- ifelse(x$is_case == "1", "Advanced CKD", "Matched controls")
+  knitr::kable(x, col.names = c(
+    "Sample", "Group", "Records", "Subtype diagnoses",
+    "Death before subtype diagnosis", "Censored", "All deaths"
+  ))
+}
+```
+
+### Alzheimer’s dementia
+
+```{r}
+#| echo: false
+subtype_counts("alzheimers")
+```
+
+#### Kaplan–Meier
+
+```{r}
+#| echo: false
+print(read_dementia("alzheimers_km_dementia") +
+        labs(y = "Alzheimer’s dementia (1 − KM)"))
+dementia_curve_table("alzheimers_km_dementia")
+```
+
+#### Cumulative incidence with death as a competing event
+
+```{r}
+#| echo: false
+print(read_dementia("alzheimers_cif_dementia") +
+        labs(y = "Cumulative incidence of Alzheimer’s dementia"))
+dementia_curve_table("alzheimers_cif_dementia")
+```
+
+#### Cause-specific Cox models
+
+##### Unadjusted
+
+```{r}
+#| echo: false
+dementia_hr_table("alzheimers_cox_unadjusted")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 2
+print(read_dementia("alzheimers_cox_unadjusted_plot") +
+        labs(title = "Alzheimer’s dementia – unadjusted"))
+```
+
+##### Exploratory model
+
+```{r}
+#| echo: false
+dementia_hr_table("alzheimers_cox_for_modification")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3
+print(read_dementia("alzheimers_cox_for_modification_plot") +
+        labs(title = "Alzheimer’s dementia – exploratory model"))
+```
+
+##### Sociodemographic factors
+
+```{r}
+#| echo: false
+dementia_hr_table("alzheimers_cox_sociodemographic")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 6
+print(read_dementia("alzheimers_cox_sociodemographic_plot") +
+        labs(title = "Alzheimer’s dementia – sociodemographic factors"))
+```
+
+##### Age and dementia risk factors
+
+```{r}
+#| echo: false
+dementia_hr_table("alzheimers_cox_risk_factors")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 8
+print(read_dementia("alzheimers_cox_risk_factors_plot") +
+        labs(title = "Alzheimer’s dementia – age and dementia risk factors"))
+```
+
+##### Fully adjusted
+
+```{r}
+#| echo: false
+dementia_hr_table("alzheimers_cox_full")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 11
+print(read_dementia("alzheimers_cox_full_plot") +
+        labs(title = "Alzheimer’s dementia – fully adjusted"))
+```
+
+#### Proportional-hazards check for the fully adjusted model
+
+```{r}
+#| echo: false
+subtype_ph <- read_dementia("alzheimers_ph_check")
+ph_table <- as.data.frame(subtype_ph$table)
+ph_table$p <- format.pval(ph_table$p, digits = 3, eps = 0.001)
+knitr::kable(ph_table, digits = 2, row.names = TRUE,
+             col.names = c("Chi-squared", "df", "p-value"))
+```
+
+```{r}
+#| echo: false
+#| fig-cap: "Alzheimer’s dementia – estimated effect of advanced CKD over time with approximate 95% confidence bands."
+ckd_term <- match("is_case", colnames(subtype_ph$y))
+stopifnot(!is.na(ckd_term))
+plot(subtype_ph, var = ckd_term, resid = FALSE, se = TRUE)
+abline(h = 0, lty = 2, col = "red")
+```
+
+### Vascular dementia
+
+```{r}
+#| echo: false
+subtype_counts("vascular")
+```
+
+#### Kaplan–Meier
+
+```{r}
+#| echo: false
+print(read_dementia("vascular_km_dementia") +
+        labs(y = "Vascular dementia (1 − KM)"))
+dementia_curve_table("vascular_km_dementia")
+```
+
+#### Cumulative incidence with death as a competing event
+
+```{r}
+#| echo: false
+print(read_dementia("vascular_cif_dementia") +
+        labs(y = "Cumulative incidence of vascular dementia"))
+dementia_curve_table("vascular_cif_dementia")
+```
+
+#### Cause-specific Cox models
+
+##### Unadjusted
+
+```{r}
+#| echo: false
+dementia_hr_table("vascular_cox_unadjusted")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 2
+print(read_dementia("vascular_cox_unadjusted_plot") +
+        labs(title = "Vascular dementia – unadjusted"))
+```
+
+##### Exploratory model
+
+```{r}
+#| echo: false
+dementia_hr_table("vascular_cox_for_modification")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3
+print(read_dementia("vascular_cox_for_modification_plot") +
+        labs(title = "Vascular dementia – exploratory model"))
+```
+
+##### Sociodemographic factors
+
+```{r}
+#| echo: false
+dementia_hr_table("vascular_cox_sociodemographic")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 6
+print(read_dementia("vascular_cox_sociodemographic_plot") +
+        labs(title = "Vascular dementia – sociodemographic factors"))
+```
+
+##### Age and dementia risk factors
+
+```{r}
+#| echo: false
+dementia_hr_table("vascular_cox_risk_factors")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 8
+print(read_dementia("vascular_cox_risk_factors_plot") +
+        labs(title = "Vascular dementia – age and dementia risk factors"))
+```
+
+##### Fully adjusted
+
+```{r}
+#| echo: false
+dementia_hr_table("vascular_cox_full")
+```
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 11
+print(read_dementia("vascular_cox_full_plot") +
+        labs(title = "Vascular dementia – fully adjusted"))
+```
+
+#### Proportional-hazards check for the fully adjusted model
+
+```{r}
+#| echo: false
+subtype_ph <- read_dementia("vascular_ph_check")
+ph_table <- as.data.frame(subtype_ph$table)
+ph_table$p <- format.pval(ph_table$p, digits = 3, eps = 0.001)
+knitr::kable(ph_table, digits = 2, row.names = TRUE,
+             col.names = c("Chi-squared", "df", "p-value"))
+```
+
+```{r}
+#| echo: false
+#| fig-cap: "Vascular dementia – estimated effect of advanced CKD over time with approximate 95% confidence bands."
+ckd_term <- match("is_case", colnames(subtype_ph$y))
+stopifnot(!is.na(ckd_term))
+plot(subtype_ph, var = ckd_term, resid = FALSE, se = TRUE)
+abline(h = 0, lty = 2, col = "red")
+```
+
+## Jetsam
+
+### Some other various ouptuts are summarised below:
+
+Concordance between dementia diagnosis and Alzheimer's medication prescription is reported in the table below.
+```{r}
+#| label: tbl-dementia-concordance
+#| tbl-cap: "Dementia Concordance"
+#| echo: false
+#| warning: false
+#| message: false
+
+# Filenames will be printed by 10 baseline characteristics upon saving table
+
+readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\07122026_dementia_concordance.rds") |>
+  flextable::flextable() |>
+  flextable::theme_booktabs() |>
+  flextable::autofit()
+```
+
+Concordance between hypertension diagnosis and anti-hypertensive medication prescription (ACEi, ARB, CCB, thiazide, K-sparing diuretics) is reported in the table below.
+
+```{r}
+#| label: tbl-hypertension-concordance
+#| tbl-cap: "Hypertension Concordance"
+#| echo: false
+#| warning: false
+#| message: false
+
+readRDS("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\07122026_hypertension_concordance.rds") |>
+  flextable::flextable() |>
+  flextable::theme_booktabs() |>
+  flextable::autofit()
 ```

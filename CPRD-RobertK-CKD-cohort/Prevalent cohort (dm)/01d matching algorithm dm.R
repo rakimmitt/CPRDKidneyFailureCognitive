@@ -26,13 +26,13 @@ egfr_db <- clean_egfr_medcodes %>%
 
 analysis = cprd$analysis("rk_ckd")
 
-draft_suffix <- "pen1_eGFR60+"
+draft_suffix <-"pen1_eGFR60+_no_dementia_exclusion"
 age_penalty <- 1 # 0 reproduces original distance
 match_with_replacement <- TRUE
 max_controls <- 4L
 max_age_gap_years <- Inf
 min_registration_months <- 6L
-dementia_exclusion_months <- 3L
+dementia_exclusion_months <- 0L
 case_date_cutoff <- as.Date("2008-01-01")
 set.seed(123)
 

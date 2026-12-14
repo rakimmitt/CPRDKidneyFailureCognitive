@@ -501,6 +501,29 @@ combined_2024 <- combined_2024 %>%
     pre_index_date_stroke_tia = as.integer(pre_index_date_stroke == 1L | pre_index_date_tia == 1L)
   )
 
+# Create robust Alzheimer's and vascular dementia sub-type variables (indicator and date)
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    post_index_vascular_dementia_specific = as.integer(!is.na(post_index_date_first_vascular_dementia) & is.na(post_index_date_first_alzheimers)),
+    post_index_alzheimers_specific = as.integer(!is.na(post_index_date_first_alzheimers) & is.na(post_index_date_first_vascular_dementia))
+  )
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    post_index_date_first_vascular_dementia_specific = if_else(
+      is.na(post_index_date_first_alzheimers),
+      post_index_date_first_vascular_dementia,
+      as.Date(NA)
+    ),
+
+    post_index_date_first_alzheimers_specific = if_else(
+      is.na(post_index_date_first_vascular_dementia),
+      post_index_date_first_alzheimers,
+      as.Date(NA)
+    )
+  )
+
 # Save dataset with today's date in the filename for version control
 
 today <- format(Sys.Date(), "%d%m%Y")

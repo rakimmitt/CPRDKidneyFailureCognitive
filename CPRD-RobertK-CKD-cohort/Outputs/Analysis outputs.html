@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Baseline table</title>
+<title>Dementia incidence and mortality in advanced CKD</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -57,7 +57,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Baseline table</h1>
+<h1 class="title">Dementia incidence and mortality in advanced CKD</h1>
 </div>
 
 
@@ -74,9 +74,42 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="baseline-characteristics" class="level2">
-<h2 class="anchored" data-anchor-id="baseline-characteristics">Baseline characteristics</h2>
-<p>Here is the baseline characteristics table by advanced CKD and dementia status. The table is generated from the summary data saved in the RDS file at the end of 10 baseline characteristics updated.R.</p>
+<section id="introduction" class="level3">
+<h3 class="anchored" data-anchor-id="introduction">Introduction</h3>
+<!-- Numerous population-based studies have reported an assocation between chronic kidney disease (CKD) and dementia, including a previous CPRD analysis (Hiramatsu et al. 2019). Previous studies have focused on relatively mild CKD, or have looked at the correlation between dementia and eGFR as a continuous variable. This CPRD-based analysis focuses on adults with advanced CKD (CKD stage 4 or 5, e.g. eGFR <30 mL/min/1.73 m²) looking at dementia incidence and taking into account the competing risk of death. The analysis uses a cohort of patients with advanced CKD and matched controls. The matched controls had an eGFR above 60 at index and were matched on age, gender, diabetes status, ethnicity, and GP practice. 
+
+This summary shows baseline characteristics of the cohort, and the results of Kaplan–Meier and Cox regression analyses (unadjusted, and then various adjustments) for dementia incidence and all-cause mortality. -->
+<dl>
+<dt>
+Multiple studies report association between CKD and dementia
+</dt>
+<dd>
+<ul>
+<li>generally focusing on milder CKD/linear association with eGFR
+</li></ul></dd>
+<dt>
+This CPRD analysis specifically looks at advanced CKD
+</dt>
+<dd>
+<ul>
+<li>e.g.&nbsp;CKD stage 4/5 (eGFR &lt;30 mL/min/1.73m²)
+</li></ul></dd>
+<dt>
+Matched control cohort analysis
+</dt>
+<dd>
+<ul>
+<li>controls with eGFR &gt;60, matched for age, gender, diabetes status, ethnicity, and GP practice
+</li></ul></dd>
+</dl>
+
+
+
+</section>
+<section id="baseline-characteristics" class="level3">
+<h3 class="anchored" data-anchor-id="baseline-characteristics">Baseline characteristics</h3>
+<p>Baseline characteristics by <b>advanced CKD</b> and <b>dementia</b> status.</p>
+<!-- The table is generated from the summary data saved in the RDS file at the end of 10 baseline characteristics updated.R. -->
 <div class="cell">
 <div id="tbl-baseline" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -106,40 +139,11 @@ Table&nbsp;2: Missing data from baseline table
 </figure>
 </div>
 </div>
-<p>Concordance between dementia diagnosis and Alzheimer’s medication prescription is reported in the table below.</p>
-<div class="cell">
-<div id="tbl-dementia-concordance" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dementia-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Dementia Concordance
-</figcaption>
-<div aria-describedby="tbl-dementia-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-a8e640ae{width:2.052in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b81c9545{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-557f6f77{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c51f903a{width:2.052in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-41ba9c88{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4a9fde93{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-977c2e72{width:2.052in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-46501dd6{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7db6a1fd{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-a8e640ae"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Post-index dementia code</span></p></th><th class="cl-b81c9545"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication absent</span></p></th><th class="cl-557f6f77"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication present</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-c51f903a"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Absent</span></p></td><td class="cl-41ba9c88"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">437,404</span></p></td><td class="cl-4a9fde93"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">653</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-977c2e72"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Present</span></p></td><td class="cl-46501dd6"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">49,431</span></p></td><td class="cl-7db6a1fd"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">15,865</span></p></td></tr></tbody></table></div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-<p>Concordance between hypertension diagnosis and anti-hypertensive medication prescription (ACEi, ARB, CCB, thiazide, K-sparing diuretics) is reported in the table below.</p>
-<div class="cell">
-<div id="tbl-hypertension-concordance" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hypertension-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Hypertension Concordance
-</figcaption>
-<div aria-describedby="tbl-hypertension-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-3dd8bb69{width:2.298in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b81c9545{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-557f6f77{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8a775e3b{width:2.298in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-41ba9c88{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4a9fde93{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-20e90e9e{width:2.298in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-46501dd6{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7db6a1fd{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-3dd8bb69"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Post-index hypertension code</span></p></th><th class="cl-b81c9545"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication absent</span></p></th><th class="cl-557f6f77"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication present</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-8a775e3b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Absent</span></p></td><td class="cl-41ba9c88"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">145,180</span></p></td><td class="cl-4a9fde93"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">64,087</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-20e90e9e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Present</span></p></td><td class="cl-46501dd6"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">9,641</span></p></td><td class="cl-7db6a1fd"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">284,445</span></p></td></tr></tbody></table></div>
-</div>
-</div>
-</figure>
-</div>
-</div>
 </section>
-<section id="dementia-and-mortality-in-advanced-ckd" class="level2">
-<h2 class="anchored" data-anchor-id="dementia-and-mortality-in-advanced-ckd">Dementia and mortality in advanced CKD</h2>
+<section id="dementia-and-mortality-in-advanced-ckd" class="level3">
+<h3 class="anchored" data-anchor-id="dementia-and-mortality-in-advanced-ckd">Dementia and mortality in advanced CKD</h3>
 <p>Dementia was defined as the first recorded dementia diagnosis or dementia medication prescription, whichever came first. Counts refer to patient-index records. An individual can contribute at more than one index date.</p>
+</section>
 <section id="analysis-population" class="level3">
 <h3 class="anchored" data-anchor-id="analysis-population">Analysis population</h3>
 <div class="cell">
@@ -239,7 +243,7 @@ Table&nbsp;4: Hypertension Concordance
 </section>
 <section id="dementia-by-ckd-status-kaplanmeier" class="level3">
 <h3 class="anchored" data-anchor-id="dementia-by-ckd-status-kaplanmeier">Dementia by CKD status (Kaplan–Meier)</h3>
-<p>Death before dementia was treated as censoring. The vertical axis shows one minus the Kaplan–Meier estimate. In the curve tables, a dash indicates that no records in that group remained at risk at the stated time.</p>
+<p>Death before dementia was treated as censoring. The vertical axis shows one minus the Kaplan–Meier estimate.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -365,7 +369,7 @@ Table&nbsp;4: Hypertension Concordance
 </section>
 <section id="cumulative-incidence-of-dementia-with-death-as-a-competing-event" class="level3">
 <h3 class="anchored" data-anchor-id="cumulative-incidence-of-dementia-with-death-as-a-competing-event">Cumulative incidence of dementia with death as a competing event</h3>
-<p>The Aalen–Johansen estimate shows the probability of a recorded dementia event before death. A dementia event recorded on the day of death was counted as dementia.</p>
+<p>The Aalen–Johansen estimate shows the probability of a recorded dementia event before death.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -461,6 +465,48 @@ Table&nbsp;4: Hypertension Concordance
 </div>
 </div>
 </section>
+<section id="model-1.5---for-playing-around-with" class="level4">
+<h4 class="anchored" data-anchor-id="model-1.5---for-playing-around-with">Model 1.5 - For playing around with</h4>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD vs matched controls</td>
+<td style="text-align: left;">1.15 (1.12 to 1.18)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">index_date_age</td>
+<td style="text-align: left;">1.11 (1.11 to 1.11)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_hypertension</td>
+<td style="text-align: left;">0.97 (0.95 to 0.99)</td>
+<td style="text-align: left;">0.0161</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
 <section id="model-2.-adjusted-for-sociodemographic-factors" class="level4">
 <h4 class="anchored" data-anchor-id="model-2.-adjusted-for-sociodemographic-factors">Model 2. Adjusted for sociodemographic factors</h4>
 <p>Adjustment included age at index, gender, ethnicity and IMD decile.</p>
@@ -498,26 +544,26 @@ Table&nbsp;4: Hypertension Concordance
 <tr class="odd">
 <td style="text-align: left;">ethnicity_5cat2</td>
 <td style="text-align: left;">1.09 (1.01 to 1.18)</td>
-<td style="text-align: left;">0.0243</td>
+<td style="text-align: left;">0.0221</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ethnicity_5cat3</td>
-<td style="text-align: left;">0.64 (0.51 to 0.80)</td>
+<td style="text-align: left;">0.64 (0.51 to 0.81)</td>
 <td style="text-align: left;">&lt;0.001</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">ethnicity_5cat4</td>
 <td style="text-align: left;">0.95 (0.75 to 1.21)</td>
-<td style="text-align: left;">0.6619</td>
+<td style="text-align: left;">0.6635</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ethnicity_5catMissing</td>
 <td style="text-align: left;">0.72 (0.56 to 0.93)</td>
-<td style="text-align: left;">0.0114</td>
+<td style="text-align: left;">0.0111</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">imd_decile</td>
-<td style="text-align: left;">1.03 (1.02 to 1.03)</td>
+<td style="text-align: left;">imd_quintile</td>
+<td style="text-align: left;">1.06 (1.05 to 1.07)</td>
 <td style="text-align: left;">&lt;0.001</td>
 </tr>
 </tbody>
@@ -528,7 +574,7 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="960"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="960"></p>
 </figure>
 </div>
 </div>
@@ -550,93 +596,98 @@ Table&nbsp;4: Hypertension Concordance
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Advanced CKD vs matched controls</td>
-<td style="text-align: left;">1.04 (1.01 to 1.06)</td>
-<td style="text-align: left;">0.00577</td>
+<td style="text-align: left;">1.10 (1.07 to 1.13)</td>
+<td style="text-align: left;">&lt; 0.001</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">index_date_age</td>
+<td style="text-align: left;">1.11 (1.11 to 1.11)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">pre_index_date_hypertension</td>
-<td style="text-align: left;">1.22 (1.19 to 1.25)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">pre_index_date_efi_hearing_impairment</td>
-<td style="text-align: left;">1.51 (1.47 to 1.54)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">pre_index_date_efi_visual_impairment</td>
-<td style="text-align: left;">1.72 (1.68 to 1.76)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">pre_index_date_stroke_tia</td>
-<td style="text-align: left;">1.85 (1.80 to 1.90)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">alcohol_catWithin limits</td>
-<td style="text-align: left;">0.87 (0.85 to 0.90)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">alcohol_catExcess</td>
-<td style="text-align: left;">0.81 (0.77 to 0.85)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">alcohol_catHarmful</td>
-<td style="text-align: left;">0.70 (0.65 to 0.76)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">alcohol_catMissing</td>
-<td style="text-align: left;">0.96 (0.93 to 1.00)</td>
-<td style="text-align: left;">0.07805</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">qrisk2_smoking_cat</td>
-<td style="text-align: left;">0.91 (0.90 to 0.93)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">diabetes_duration_cat.L</td>
-<td style="text-align: left;">1.09 (1.05 to 1.13)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">diabetes_duration_cat.Q</td>
-<td style="text-align: left;">1.24 (1.20 to 1.29)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">diabetes_duration_cat.C</td>
-<td style="text-align: left;">0.78 (0.75 to 0.82)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">diabetes_duration_cat^4</td>
-<td style="text-align: left;">1.06 (1.02 to 1.10)</td>
-<td style="text-align: left;">0.00401</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">diabetes_duration_cat^5</td>
-<td style="text-align: left;">1.00 (0.97 to 1.04)</td>
-<td style="text-align: left;">0.91965</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">pre_index_date_depression_all</td>
-<td style="text-align: left;">1.08 (1.05 to 1.11)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">pre_index_date_tbi</td>
-<td style="text-align: left;">1.23 (1.11 to 1.36)</td>
-<td style="text-align: left;">&lt; 0.001</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">high_ldl_combined</td>
 <td style="text-align: left;">0.93 (0.91 to 0.95)</td>
 <td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_efi_hearing_impairment</td>
+<td style="text-align: left;">1.01 (0.99 to 1.04)</td>
+<td style="text-align: left;">0.39414</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_efi_visual_impairment</td>
+<td style="text-align: left;">1.03 (1.01 to 1.05)</td>
+<td style="text-align: left;">0.01549</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_stroke_tia</td>
+<td style="text-align: left;">1.45 (1.41 to 1.49)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alcohol_catWithin limits</td>
+<td style="text-align: left;">0.93 (0.90 to 0.96)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alcohol_catExcess</td>
+<td style="text-align: left;">0.93 (0.89 to 0.98)</td>
+<td style="text-align: left;">0.00308</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alcohol_catHarmful</td>
+<td style="text-align: left;">1.19 (1.09 to 1.29)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alcohol_catMissing</td>
+<td style="text-align: left;">0.97 (0.93 to 1.01)</td>
+<td style="text-align: left;">0.09624</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">qrisk2_smoking_cat</td>
+<td style="text-align: left;">1.05 (1.04 to 1.07)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">diabetes_duration_cat.L</td>
+<td style="text-align: left;">1.42 (1.36 to 1.48)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">diabetes_duration_cat.Q</td>
+<td style="text-align: left;">1.13 (1.09 to 1.18)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">diabetes_duration_cat.C</td>
+<td style="text-align: left;">0.93 (0.90 to 0.97)</td>
+<td style="text-align: left;">0.00121</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">diabetes_duration_cat^4</td>
+<td style="text-align: left;">1.01 (0.97 to 1.05)</td>
+<td style="text-align: left;">0.76587</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">diabetes_duration_cat^5</td>
+<td style="text-align: left;">1.03 (0.99 to 1.06)</td>
+<td style="text-align: left;">0.12772</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_depression_all</td>
+<td style="text-align: left;">1.34 (1.30 to 1.38)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_tbi</td>
+<td style="text-align: left;">1.24 (1.12 to 1.38)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">high_ldl_combined</td>
+<td style="text-align: left;">1.02 (1.00 to 1.04)</td>
+<td style="text-align: left;">0.09361</td>
 </tr>
 </tbody>
 </table>
@@ -646,7 +697,7 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="960"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="960"></p>
 </figure>
 </div>
 </div>
@@ -688,27 +739,27 @@ Table&nbsp;4: Hypertension Concordance
 </tr>
 <tr class="odd">
 <td style="text-align: left;">ethnicity_5cat2</td>
-<td style="text-align: left;">1.07 (0.99 to 1.15)</td>
-<td style="text-align: left;">0.09834</td>
+<td style="text-align: left;">1.07 (0.99 to 1.16)</td>
+<td style="text-align: left;">0.09152</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ethnicity_5cat3</td>
-<td style="text-align: left;">0.66 (0.52 to 0.83)</td>
+<td style="text-align: left;">0.66 (0.53 to 0.83)</td>
 <td style="text-align: left;">&lt; 0.001</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">ethnicity_5cat4</td>
 <td style="text-align: left;">0.92 (0.72 to 1.17)</td>
-<td style="text-align: left;">0.47731</td>
+<td style="text-align: left;">0.47970</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ethnicity_5catMissing</td>
-<td style="text-align: left;">0.77 (0.60 to 1.00)</td>
-<td style="text-align: left;">0.04571</td>
+<td style="text-align: left;">0.77 (0.60 to 0.99)</td>
+<td style="text-align: left;">0.04512</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">imd_decile</td>
-<td style="text-align: left;">1.02 (1.02 to 1.03)</td>
+<td style="text-align: left;">imd_quintile</td>
+<td style="text-align: left;">1.05 (1.04 to 1.06)</td>
 <td style="text-align: left;">&lt; 0.001</td>
 </tr>
 <tr class="even">
@@ -719,12 +770,12 @@ Table&nbsp;4: Hypertension Concordance
 <tr class="odd">
 <td style="text-align: left;">pre_index_date_efi_hearing_impairment</td>
 <td style="text-align: left;">1.02 (0.99 to 1.04)</td>
-<td style="text-align: left;">0.16810</td>
+<td style="text-align: left;">0.16518</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">pre_index_date_efi_visual_impairment</td>
 <td style="text-align: left;">1.02 (1.00 to 1.05)</td>
-<td style="text-align: left;">0.04031</td>
+<td style="text-align: left;">0.04072</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">pre_index_date_stroke_tia</td>
@@ -734,12 +785,12 @@ Table&nbsp;4: Hypertension Concordance
 <tr class="even">
 <td style="text-align: left;">alcohol_catWithin limits</td>
 <td style="text-align: left;">0.94 (0.91 to 0.98)</td>
-<td style="text-align: left;">0.00130</td>
+<td style="text-align: left;">0.00127</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">alcohol_catExcess</td>
 <td style="text-align: left;">0.94 (0.90 to 0.99)</td>
-<td style="text-align: left;">0.01691</td>
+<td style="text-align: left;">0.01633</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">alcohol_catHarmful</td>
@@ -748,8 +799,8 @@ Table&nbsp;4: Hypertension Concordance
 </tr>
 <tr class="odd">
 <td style="text-align: left;">alcohol_catMissing</td>
-<td style="text-align: left;">0.99 (0.95 to 1.03)</td>
-<td style="text-align: left;">0.49079</td>
+<td style="text-align: left;">0.98 (0.94 to 1.03)</td>
+<td style="text-align: left;">0.47359</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">qrisk2_smoking_cat</td>
@@ -769,17 +820,17 @@ Table&nbsp;4: Hypertension Concordance
 <tr class="odd">
 <td style="text-align: left;">diabetes_duration_cat.C</td>
 <td style="text-align: left;">0.94 (0.90 to 0.98)</td>
-<td style="text-align: left;">0.00218</td>
+<td style="text-align: left;">0.00213</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">diabetes_duration_cat^4</td>
-<td style="text-align: left;">1.01 (0.97 to 1.05)</td>
-<td style="text-align: left;">0.77292</td>
+<td style="text-align: left;">1.01 (0.97 to 1.04)</td>
+<td style="text-align: left;">0.77866</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">diabetes_duration_cat^5</td>
 <td style="text-align: left;">1.03 (0.99 to 1.06)</td>
-<td style="text-align: left;">0.11310</td>
+<td style="text-align: left;">0.11328</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">pre_index_date_depression_all</td>
@@ -794,7 +845,7 @@ Table&nbsp;4: Hypertension Concordance
 <tr class="even">
 <td style="text-align: left;">high_ldl_combined</td>
 <td style="text-align: left;">1.02 (0.99 to 1.04)</td>
-<td style="text-align: left;">0.15825</td>
+<td style="text-align: left;">0.16190</td>
 </tr>
 </tbody>
 </table>
@@ -804,7 +855,7 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="960"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="960"></p>
 </figure>
 </div>
 </div>
@@ -826,61 +877,61 @@ Table&nbsp;4: Hypertension Concordance
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">is_case</td>
-<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">0.75</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">0.3918</td>
+<td style="text-align: left;">0.388</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">index_date_age</td>
-<td style="text-align: right;">12.19</td>
+<td style="text-align: right;">12.10</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">&lt;0.001</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">gender</td>
-<td style="text-align: right;">2.23</td>
+<td style="text-align: right;">2.21</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">0.1355</td>
+<td style="text-align: left;">0.138</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ethnicity_5cat</td>
-<td style="text-align: right;">4.95</td>
+<td style="text-align: right;">4.92</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: left;">0.4218</td>
+<td style="text-align: left;">0.425</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">imd_decile</td>
-<td style="text-align: right;">2.72</td>
+<td style="text-align: left;">imd_quintile</td>
+<td style="text-align: right;">2.28</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">0.0991</td>
+<td style="text-align: left;">0.131</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">pre_index_date_hypertension</td>
-<td style="text-align: right;">32.54</td>
+<td style="text-align: right;">32.49</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">&lt;0.001</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">pre_index_date_efi_hearing_impairment</td>
-<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">0.28</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">0.6035</td>
+<td style="text-align: left;">0.600</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">pre_index_date_efi_visual_impairment</td>
 <td style="text-align: right;">0.08</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">0.7838</td>
+<td style="text-align: left;">0.774</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">pre_index_date_stroke_tia</td>
-<td style="text-align: right;">19.64</td>
+<td style="text-align: right;">19.53</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">&lt;0.001</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">alcohol_cat</td>
-<td style="text-align: right;">42.25</td>
+<td style="text-align: right;">42.19</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;">&lt;0.001</td>
 </tr>
@@ -888,17 +939,17 @@ Table&nbsp;4: Hypertension Concordance
 <td style="text-align: left;">qrisk2_smoking_cat</td>
 <td style="text-align: right;">2.40</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">0.1217</td>
+<td style="text-align: left;">0.121</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">diabetes_duration_cat</td>
-<td style="text-align: right;">75.17</td>
+<td style="text-align: right;">75.22</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: left;">&lt;0.001</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">pre_index_date_depression_all</td>
-<td style="text-align: right;">33.89</td>
+<td style="text-align: right;">33.78</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">&lt;0.001</td>
 </tr>
@@ -906,17 +957,17 @@ Table&nbsp;4: Hypertension Concordance
 <td style="text-align: left;">pre_index_date_tbi</td>
 <td style="text-align: right;">0.29</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">0.5924</td>
+<td style="text-align: left;">0.590</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">high_ldl_combined</td>
-<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">1.08</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">0.2965</td>
+<td style="text-align: left;">0.300</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">GLOBAL</td>
-<td style="text-align: right;">208.38</td>
+<td style="text-align: right;">207.61</td>
 <td style="text-align: right;">26</td>
 <td style="text-align: left;">&lt;0.001</td>
 </tr>
@@ -928,7 +979,7 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
 <figcaption>Scaled Schoenfeld residuals for advanced CKD in the full model.</figcaption>
 </figure>
 </div>
@@ -938,7 +989,7 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
 <figcaption>Scaled Schoenfeld residuals for pre-index hypertension in the full model.</figcaption>
 </figure>
 </div>
@@ -948,7 +999,7 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
 <figcaption>Scaled Schoenfeld residuals for pre-index stroke or TIA in the full model.</figcaption>
 </figure>
 </div>
@@ -958,7 +1009,7 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
 <figcaption>Scaled Schoenfeld residuals for age in the full model.</figcaption>
 </figure>
 </div>
@@ -968,7 +1019,7 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
 <figcaption>Scaled Schoenfeld residuals for alcohol category in the full model.</figcaption>
 </figure>
 </div>
@@ -978,7 +1029,7 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
 <figcaption>Scaled Schoenfeld residuals for diabetes duration in the full model.</figcaption>
 </figure>
 </div>
@@ -988,13 +1039,48 @@ Table&nbsp;4: Hypertension Concordance
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
 <figcaption>Scaled Schoenfeld residuals for pre-index depression in the full model.</figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
+</section>
+<section id="jetsam" class="level2">
+<h2 class="anchored" data-anchor-id="jetsam">Jetsam</h2>
+<section id="some-other-various-ouptuts-are-summarised-below" class="level3">
+<h3 class="anchored" data-anchor-id="some-other-various-ouptuts-are-summarised-below">Some other various ouptuts are summarised below:</h3>
+<p>Concordance between dementia diagnosis and Alzheimer’s medication prescription is reported in the table below.</p>
+<div class="cell">
+<div id="tbl-dementia-concordance" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dementia-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Dementia Concordance
+</figcaption>
+<div aria-describedby="tbl-dementia-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-a8e640ae{width:2.052in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b81c9545{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-557f6f77{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c51f903a{width:2.052in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-41ba9c88{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4a9fde93{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-977c2e72{width:2.052in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-46501dd6{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7db6a1fd{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-a8e640ae"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Post-index dementia code</span></p></th><th class="cl-b81c9545"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication absent</span></p></th><th class="cl-557f6f77"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication present</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-c51f903a"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Absent</span></p></td><td class="cl-41ba9c88"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">437,404</span></p></td><td class="cl-4a9fde93"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">653</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-977c2e72"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Present</span></p></td><td class="cl-46501dd6"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">49,431</span></p></td><td class="cl-7db6a1fd"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">15,865</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Concordance between hypertension diagnosis and anti-hypertensive medication prescription (ACEi, ARB, CCB, thiazide, K-sparing diuretics) is reported in the table below.</p>
+<div class="cell">
+<div id="tbl-hypertension-concordance" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hypertension-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Hypertension Concordance
+</figcaption>
+<div aria-describedby="tbl-hypertension-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-3dd8bb69{width:2.298in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b81c9545{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-557f6f77{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8a775e3b{width:2.298in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-41ba9c88{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4a9fde93{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-20e90e9e{width:2.298in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-46501dd6{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7db6a1fd{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-3dd8bb69"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Post-index hypertension code</span></p></th><th class="cl-b81c9545"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication absent</span></p></th><th class="cl-557f6f77"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication present</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-8a775e3b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Absent</span></p></td><td class="cl-41ba9c88"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">145,180</span></p></td><td class="cl-4a9fde93"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">64,087</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-20e90e9e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Present</span></p></td><td class="cl-46501dd6"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">9,641</span></p></td><td class="cl-7db6a1fd"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">284,445</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section>
 </section>
 

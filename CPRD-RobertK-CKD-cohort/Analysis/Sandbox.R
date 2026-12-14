@@ -325,3 +325,51 @@ filter(is_case == 0) %>%
 
 
 colnames(nondiabetes_2024)[grepl("rdd", colnames(nondiabetes_2024))]
+
+# Age at diagnosis of dementia
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    age_at_dementia_diagnosis = as.numeric(
+      difftime(
+        post_index_date_first_alldementia,
+        dob,
+        units = "days"
+      ) / 365.25
+    )
+  )
+
+combined_2024 %>%
+ summarise(
+   n_records = n(),
+   n_patients = n_distinct(patid),
+   mean_age_at_dementia_diagnosis = mean(age_at_dementia_diagnosis, na.rm = TRUE),
+   sd_age_at_dementia_diagnosis = sd(age_at_dementia_diagnosis, na.rm = TRUE),
+   median_age_at_dementia_diagnosis = median(age_at_dementia_diagnosis, na.rm = TRUE),
+   iqr_age_at_dementia_diagnosis = IQR(age_at_dementia_diagnosis, na.rm = TRUE),
+   min_age_at_dementia_diagnosis = min(age_at_dementia_diagnosis, na.rm = TRUE),
+   max_age_at_dementia_diagnosis = max(age_at_dementia_diagnosis, na.rm = TRUE)
+ ) %>%
+ print(width = Inf)
+
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    post_index_alldementia =
+      as.integer(!is.na(post_index_date_first_alldementia) | !(is.na(post_index_date_first_dementia_medications))),
+
+    follow_up_end_date = pmin(gp_end_date, death_date, hes_end_date, na.rm = TRUE),
+
+    follow_up_length = as.numeric(
+      difftime(follow_up_end_date, index_date, units = "days")
+    ),
+
+    follow_up_years = follow_up_length / 365.25
+  )
+
+combined_2024 %>%
+  count(
+    is.na(post_index_date_first_vascular_dementia),
+    is.na(post_index_date_first_alzheimers),
+    is.na(post_index_date_first_alldementia)
+  )

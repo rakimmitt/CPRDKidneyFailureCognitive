@@ -12,7 +12,7 @@ codesets = cprd$codesets()
 codes = codesets$getAllCodeSetVersion(v = "01/06/2024")
 
 analysis_prefix = "all_patid"
-draft_suffix <- "pen1_eGFR60+"
+draft_suffix <- "pen1_eGFR60+_no_dementia_exclusion"
 
 ############################################################################################
 

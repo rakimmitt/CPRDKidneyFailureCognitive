@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Dementia incidence and mortality in advanced CKD</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Analysis outputs_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Analysis outputs_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Analysis outputs_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Analysis outputs_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="Analysis outputs_files/libs/quarto-html/popper.min.js"></script>
+<script src="Analysis outputs_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Analysis outputs_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Analysis outputs_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Analysis outputs_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Analysis outputs_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Analysis outputs_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Analysis outputs_files/libs/bootstrap/bootstrap-943e08653f4bd8ac7ab9292bfc489267.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="Analysis outputs_files/libs/tabwid-1.1.3/tabwid.css" rel="stylesheet">
+
+<script src="Analysis outputs_files/libs/tabwid-1.1.3/tabwid.js"></script>
+
+
+
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Dementia incidence and mortality in advanced CKD</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level3">
+<h3 class="anchored" data-anchor-id="introduction">Introduction</h3>
+<!-- Numerous population-based studies have reported an assocation between chronic kidney disease (CKD) and dementia, including a previous CPRD analysis (Hiramatsu et al. 2019). Previous studies have focused on relatively mild CKD, or have looked at the correlation between dementia and eGFR as a continuous variable. This CPRD-based analysis focuses on adults with advanced CKD (CKD stage 4 or 5, e.g. eGFR <30 mL/min/1.73 m²) looking at dementia incidence and taking into account the competing risk of death. The analysis uses a cohort of patients with advanced CKD and matched controls. The matched controls had an eGFR above 60 at index and were matched on age, gender, diabetes status, ethnicity, and GP practice. 
+
+This summary shows baseline characteristics of the cohort, and the results of Kaplan–Meier and Cox regression analyses (unadjusted, and then various adjustments) for dementia incidence and all-cause mortality. -->
+<dl>
+<dt>
+Multiple studies report association between CKD and dementia
+</dt>
+<dd>
+<ul>
+<li>generally focusing on milder CKD/linear association with eGFR
+</li></ul></dd>
+<dt>
+This CPRD analysis specifically looks at advanced CKD
+</dt>
+<dd>
+<ul>
+<li>e.g.&nbsp;CKD stage 4/5 (eGFR &lt;30 mL/min/1.73m²)
+</li></ul></dd>
+<dt>
+Matched control cohort analysis
+</dt>
+<dd>
+<ul>
+<li>controls with eGFR &gt;60, matched for age, gender, diabetes status, ethnicity, and GP practice
+</li></ul></dd>
+</dl>
+
+
+
+</section>
+<section id="baseline-characteristics" class="level3">
+<h3 class="anchored" data-anchor-id="baseline-characteristics">Baseline characteristics</h3>
+<p>Baseline characteristics by <b>advanced CKD</b> and <b>dementia</b> status.</p>
+<!-- The table is generated from the summary data saved in the RDS file at the end of 10 baseline characteristics updated.R. -->
+<div class="cell">
+<div id="tbl-baseline" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-baseline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Baseline characteristics by advanced CKD and dementia status
+</figcaption>
+<div aria-describedby="tbl-baseline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-11afbf62{width:3.138in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-cbd78ed3{width:2.807in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-958bacce{width:2.281in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-0369663e{width:2.255in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7aba1350{width:1.729in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-bd043c22{width:3.138in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-51dbc078{width:2.807in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3e51fc4c{width:2.281in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1f50ee17{width:2.255in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-0e3e517e{width:1.729in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9724621b{width:3.138in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1a8a49ab{width:2.807in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1a1b609c{width:2.281in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-18a8aaa6{width:2.255in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-98de6407{width:1.729in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-11afbf62"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Characteristic</span></p></th><th class="cl-cbd78ed3"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Advanced CKD: Post-index dementia</span></p></th><th class="cl-958bacce"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Advanced CKD: No dementia</span></p></th><th class="cl-0369663e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Control: Post-index dementia</span></p></th><th class="cl-7aba1350"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Control: No dementia</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">n</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">10,528 (10.5%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">90,072 (89.5%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">55,062 (13.7%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">347,245 (86.3%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Mean age (SD)</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">82.8 (8.0)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">74.0 (15.3)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">83.0 (6.7)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">73.4 (15.2)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Male</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">4,122 (39.2%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">47,965 (53.3%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">24,302 (44.1%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">186,351 (53.7%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">White ethnicity</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">9,641 (91.6%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">78,948 (87.6%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">52,475 (95.3%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">309,921 (89.3%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Never smoker</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">5,108 (48.5%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">39,665 (44.0%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">27,762 (50.4%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">161,686 (46.6%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Alcohol: None</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1,469 (14.0%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">10,813 (12.0%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">6,104 (11.1%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">33,572 (9.7%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Alcohol: Within limits</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">6,225 (59.1%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">54,833 (60.9%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">32,959 (59.9%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">217,499 (62.6%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Alcohol: Excess</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">771 (7.3%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">6,971 (7.7%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">4,557 (8.3%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">30,466 (8.8%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Alcohol: Harmful</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">211 (2.0%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3,655 (4.1%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1,102 (2.0%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">11,286 (3.3%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Hypertension</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">9,856 (93.6%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">79,829 (88.6%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">40,946 (74.4%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">227,221 (65.4%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Hearing impairment</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3,205 (30.4%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">21,658 (24.0%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">17,499 (31.8%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">84,459 (24.3%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Visual impairment</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">5,507 (52.3%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">39,307 (43.6%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">27,655 (50.2%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">131,063 (37.7%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Stroke/TIA</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2,475 (23.5%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">14,759 (16.4%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">8,649 (15.7%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">34,528 (9.9%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">High LDL</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">5,056 (48.0%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">42,985 (47.7%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">19,784 (35.9%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">127,692 (36.8%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Traumatic brain injury</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">103 (1.0%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1,064 (1.2%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">681 (1.2%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3,712 (1.1%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Depression</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2,171 (20.6%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">17,901 (19.9%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">10,110 (18.4%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">64,635 (18.6%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Mean pre-index non-HDL cholesterol (SD)</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3.1 (1.1)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3.1 (1.2)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3.0 (1.0)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3.1 (1.1)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Diabetes n (%)</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">4,024 (38.2%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">36,513 (40.5%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">20,447 (37.1%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">141,683 (40.8%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">No diabetes</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">6,504 (61.8%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">53,559 (59.5%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">34,615 (62.9%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">205,562 (59.2%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Diabetes duration 0-2 years</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">177 (1.7%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1,839 (2.0%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2,060 (3.7%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">16,575 (4.8%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Diabetes duration 2-5 years</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">340 (3.2%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3,076 (3.4%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3,459 (6.3%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">25,957 (7.5%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Diabetes duration 5-10 years</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">834 (7.9%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">6,894 (7.7%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">5,964 (10.8%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">40,123 (11.6%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Diabetes duration 10-20 years</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">1,749 (16.6%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">15,608 (17.3%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">6,754 (12.3%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">45,086 (13.0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Diabetes duration 20+ years</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">924 (8.8%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">9,096 (10.1%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2,210 (4.0%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">13,942 (4.0%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">IMD decile 1–2</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2,103 (20.0%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">17,272 (19.2%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">11,318 (20.6%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">66,175 (19.1%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">IMD decile 3–4</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2,080 (19.8%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">17,852 (19.8%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">12,085 (21.9%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">71,328 (20.5%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">IMD decile 5–6</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2,105 (20.0%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">17,644 (19.6%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">10,950 (19.9%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">68,786 (19.8%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">IMD decile 7–8</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2,095 (19.9%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">18,448 (20.5%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">11,052 (20.1%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">73,522 (21.2%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-bd043c22"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">IMD decile 9–10</span></p></td><td class="cl-51dbc078"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2,137 (20.3%)</span></p></td><td class="cl-3e51fc4c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">18,792 (20.9%)</span></p></td><td class="cl-1f50ee17"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">9,639 (17.5%)</span></p></td><td class="cl-0e3e517e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">67,286 (19.4%)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-9724621b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Median follow-up duration, years [IQR]</span></p></td><td class="cl-1a8a49ab"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">3.7 [2.1, 6.0]</span></p></td><td class="cl-1a1b609c"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">2.4 [1.0, 5.0]</span></p></td><td class="cl-18a8aaa6"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">5.0 [2.8, 7.8]</span></p></td><td class="cl-98de6407"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">4.0 [1.7, 7.3]</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Missing data is reported separately in the table below.</p>
+<div class="cell">
+<div id="tbl-missing" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Missing data from baseline table
+</figcaption>
+<div aria-describedby="tbl-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-43dc68bf{width:1.33in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8a7787e7{width:1.678in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-841bb463{width:0.965in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f2883683{width:1.143in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-72916e74{width:1.364in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f29908e0{width:1.448in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-39c2d398{width:1.457in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5fe5a1ff{width:3.394in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-26d3efe2{width:1.661in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-802c7920{width:2.306in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-84e5db01{width:1.134in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-2f8916df{width:1.534in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-17e2c9ca{width:1.33in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c594181d{width:1.678in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3218a24b{width:0.965in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-167ecf14{width:1.143in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9cb8bd05{width:1.364in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-ab1ec2ec{width:1.448in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-134a7a3e{width:1.457in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8d6f85e5{width:3.394in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-38684634{width:1.661in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-48f9dd9a{width:2.306in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8eda3001{width:1.134in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1e635d90{width:1.534in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-271b8df4{width:1.33in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c4190741{width:1.678in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-62babd80{width:0.965in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f4ba4c8d{width:1.143in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3f913c52{width:1.364in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-265c235a{width:1.448in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c2d6f5fe{width:1.457in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4aa3303c{width:3.394in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a1e20236{width:1.661in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-6ee6500b{width:2.306in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-65a08b0c{width:1.134in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-da931840{width:1.534in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-43dc68bf"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">cohort</span></p></th><th class="cl-8a7787e7"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">dementia_group</span></p></th><th class="cl-841bb463"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">n_records</span></p></th><th class="cl-f2883683"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">missing_age</span></p></th><th class="cl-72916e74"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">missing_gender</span></p></th><th class="cl-f29908e0"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">missing_ethnicity</span></p></th><th class="cl-39c2d398"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">missing_smoking</span></p></th><th class="cl-5fe5a1ff"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">missing_or_invalid_duration_among_diabetes</span></p></th><th class="cl-26d3efe2"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">missing_alcohol_cat</span></p></th><th class="cl-802c7920"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">missing_prenonhdlcholesterol</span></p></th><th class="cl-84e5db01"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">missing_imd</span></p></th><th class="cl-2f8916df"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">missing_follow_up</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-17e2c9ca"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Advanced CKD</span></p></td><td class="cl-c594181d"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">No dementia</span></p></td><td class="cl-3218a24b"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">90,072</span></p></td><td class="cl-167ecf14"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-9cb8bd05"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-ab1ec2ec"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">383</span></p></td><td class="cl-134a7a3e"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">5,002</span></p></td><td class="cl-8d6f85e5"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-38684634"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-48f9dd9a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">28,896</span></p></td><td class="cl-8eda3001"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">64</span></p></td><td class="cl-1e635d90"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-17e2c9ca"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Advanced CKD</span></p></td><td class="cl-c594181d"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Post-index dementia</span></p></td><td class="cl-3218a24b"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">10,528</span></p></td><td class="cl-167ecf14"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-9cb8bd05"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-ab1ec2ec"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">30</span></p></td><td class="cl-134a7a3e"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">579</span></p></td><td class="cl-8d6f85e5"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-38684634"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-48f9dd9a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">3,286</span></p></td><td class="cl-8eda3001"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">8</span></p></td><td class="cl-1e635d90"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-17e2c9ca"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Control</span></p></td><td class="cl-c594181d"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">No dementia</span></p></td><td class="cl-3218a24b"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">347,245</span></p></td><td class="cl-167ecf14"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-9cb8bd05"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-ab1ec2ec"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">846</span></p></td><td class="cl-134a7a3e"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">25,878</span></p></td><td class="cl-8d6f85e5"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-38684634"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-48f9dd9a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">122,197</span></p></td><td class="cl-8eda3001"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">148</span></p></td><td class="cl-1e635d90"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-271b8df4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Control</span></p></td><td class="cl-c4190741"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Post-index dementia</span></p></td><td class="cl-62babd80"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">55,062</span></p></td><td class="cl-f4ba4c8d"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-3f913c52"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-265c235a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">56</span></p></td><td class="cl-c2d6f5fe"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">3,591</span></p></td><td class="cl-4aa3303c"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-a1e20236"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td><td class="cl-6ee6500b"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">20,657</span></p></td><td class="cl-65a08b0c"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">18</span></p></td><td class="cl-da931840"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">0</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="dementia-and-mortality-in-advanced-ckd" class="level3">
+<h3 class="anchored" data-anchor-id="dementia-and-mortality-in-advanced-ckd">Dementia and mortality in advanced CKD</h3>
+<p>Dementia was defined as the first recorded dementia diagnosis or dementia medication prescription, whichever came first. Counts refer to patient-index records. An individual can contribute at more than one index date.</p>
+</section>
+<section id="analysis-population" class="level3">
+<h3 class="anchored" data-anchor-id="analysis-population">Analysis population</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stage</th>
+<th style="text-align: right;">Records</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original cohort</td>
+<td style="text-align: right;">503353</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">After pre-index exclusions</td>
+<td style="text-align: right;">502907</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Eligible for plots</td>
+<td style="text-align: right;">502470</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Common Cox sample</td>
+<td style="text-align: right;">502232</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 16%">
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 21%">
+<col style="width: 8%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sample</th>
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Records</th>
+<th style="text-align: right;">Dementia</th>
+<th style="text-align: right;">Death before dementia</th>
+<th style="text-align: right;">Censored</th>
+<th style="text-align: right;">All deaths during follow-up</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cox models</td>
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">401999</td>
+<td style="text-align: right;">41484</td>
+<td style="text-align: right;">85553</td>
+<td style="text-align: right;">274962</td>
+<td style="text-align: right;">103642</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cox models</td>
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">100233</td>
+<td style="text-align: right;">8709</td>
+<td style="text-align: right;">46476</td>
+<td style="text-align: right;">45048</td>
+<td style="text-align: right;">51589</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plots</td>
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">402165</td>
+<td style="text-align: right;">41500</td>
+<td style="text-align: right;">85593</td>
+<td style="text-align: right;">275072</td>
+<td style="text-align: right;">103690</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plots</td>
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">100305</td>
+<td style="text-align: right;">8717</td>
+<td style="text-align: right;">46512</td>
+<td style="text-align: right;">45076</td>
+<td style="text-align: right;">51629</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dementia-by-ckd-status-kaplanmeier" class="level3">
+<h3 class="anchored" data-anchor-id="dementia-by-ckd-status-kaplanmeier">Dementia by CKD status (Kaplan–Meier)</h3>
+<p>Death before dementia was treated as censoring. The vertical axis shows one minus the Kaplan–Meier estimate.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Years</th>
+<th style="text-align: right;">Records at risk</th>
+<th style="text-align: left;">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">340366</td>
+<td style="text-align: left;">1.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">160622</td>
+<td style="text-align: left;">10.8%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">19116</td>
+<td style="text-align: left;">21.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">75892</td>
+<td style="text-align: left;">2.2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">24403</td>
+<td style="text-align: left;">12.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2065</td>
+<td style="text-align: left;">23.1%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="all-cause-mortality-by-ckd-status-kaplanmeier" class="level3">
+<h3 class="anchored" data-anchor-id="all-cause-mortality-by-ckd-status-kaplanmeier">All-cause mortality by CKD status (Kaplan–Meier)</h3>
+<p>Follow-up for mortality continued after dementia onset until death or the end of observation.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Years</th>
+<th style="text-align: right;">Records at risk</th>
+<th style="text-align: left;">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">344921</td>
+<td style="text-align: left;">4.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">169990</td>
+<td style="text-align: left;">23.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20518</td>
+<td style="text-align: left;">44.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">77218</td>
+<td style="text-align: left;">14.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25809</td>
+<td style="text-align: left;">52.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2169</td>
+<td style="text-align: left;">77.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="cumulative-incidence-of-dementia-with-death-as-a-competing-event" class="level3">
+<h3 class="anchored" data-anchor-id="cumulative-incidence-of-dementia-with-death-as-a-competing-event">Cumulative incidence of dementia with death as a competing event</h3>
+<p>The Aalen–Johansen estimate shows the probability of a recorded dementia event before death.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: right;">Years</th>
+<th style="text-align: right;">Records at risk</th>
+<th style="text-align: left;">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">340366</td>
+<td style="text-align: left;">1.6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">160622</td>
+<td style="text-align: left;">9.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Matched controls</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">19116</td>
+<td style="text-align: left;">17.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">75892</td>
+<td style="text-align: left;">2.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">24403</td>
+<td style="text-align: left;">9.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advanced CKD</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2065</td>
+<td style="text-align: left;">12.9%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="cause-specific-cox-models-for-dementia" class="level3">
+<h3 class="anchored" data-anchor-id="cause-specific-cox-models-for-dementia">Cause-specific Cox models for dementia</h3>
+<p>Hazard ratios describe the rate of a first dementia event among those still alive and dementia-free. All four models used the same complete-case sample, with robust standard errors clustered by patient. Matched controls were the reference group for advanced CKD.</p>
+<section id="model-1.-unadjusted" class="level4">
+<h4 class="anchored" data-anchor-id="model-1.-unadjusted">Model 1. Unadjusted</h4>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.18 (1.15 to 1.21)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="model-1.5---for-playing-around-with" class="level4">
+<h4 class="anchored" data-anchor-id="model-1.5---for-playing-around-with">Model 1.5 - For playing around with</h4>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.16 (1.13 to 1.19)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.11 (1.11 to 1.11)</td>
+<td style="text-align: left;">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hypertension</td>
+<td style="text-align: left;">0.98 (0.96 to 1.00)</td>
+<td style="text-align: left;">0.11</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="model-2.-adjusted-for-sociodemographic-factors" class="level4">
+<h4 class="anchored" data-anchor-id="model-2.-adjusted-for-sociodemographic-factors">Model 2. Adjusted for sociodemographic factors</h4>
+<p>Adjustment included age at index, gender, ethnicity and IMD decile.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.15 (1.12 to 1.18)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.11 (1.11 to 1.11)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Female (vs male)</td>
+<td style="text-align: left;">1.06 (1.04 to 1.09)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">South Asian (vs White)</td>
+<td style="text-align: left;">0.88 (0.82 to 0.94)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Black (vs White)</td>
+<td style="text-align: left;">1.10 (1.02 to 1.18)</td>
+<td style="text-align: left;">0.01734</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other ethnicity (vs White)</td>
+<td style="text-align: left;">0.64 (0.51 to 0.80)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mixed ethnicity (vs White)</td>
+<td style="text-align: left;">0.93 (0.73 to 1.18)</td>
+<td style="text-align: left;">0.56508</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing ethnicity (vs White)</td>
+<td style="text-align: left;">0.69 (0.55 to 0.88)</td>
+<td style="text-align: left;">0.00297</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">IMD quintile (per quintile increase)</td>
+<td style="text-align: left;">1.06 (1.05 to 1.07)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="model-3.-adjusted-for-dementia-risk-factors" class="level4">
+<h4 class="anchored" data-anchor-id="model-3.-adjusted-for-dementia-risk-factors">Model 3. Adjusted for dementia risk factors</h4>
+<p>Adjustment included hypertension, hearing impairment, visual impairment, stroke or TIA, alcohol category, smoking, diabetes duration, depression, traumatic brain injury and the composite lipid indicator (elevated non-HDL cholesterol or a recorded high-LDL label).</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 28%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.11 (1.08 to 1.14)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.11 (1.11 to 1.11)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hypertension</td>
+<td style="text-align: left;">0.93 (0.91 to 0.95)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hearing impairment</td>
+<td style="text-align: left;">1.01 (0.99 to 1.03)</td>
+<td style="text-align: left;">0.43084</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Visual impairment</td>
+<td style="text-align: left;">1.03 (1.01 to 1.06)</td>
+<td style="text-align: left;">0.00740</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Previous stroke or TIA</td>
+<td style="text-align: left;">1.45 (1.41 to 1.49)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol use within recommended limits (vs none)</td>
+<td style="text-align: left;">0.92 (0.89 to 0.95)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol use above recommended limits (vs none)</td>
+<td style="text-align: left;">0.92 (0.88 to 0.97)</td>
+<td style="text-align: left;">0.00100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Previous harmful alcohol use (vs none)</td>
+<td style="text-align: left;">1.20 (1.11 to 1.30)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing alcohol use (vs none)</td>
+<td style="text-align: left;">0.96 (0.93 to 1.00)</td>
+<td style="text-align: left;">0.07403</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ex-smoker (vs never)</td>
+<td style="text-align: left;">1.02 (1.00 to 1.04)</td>
+<td style="text-align: left;">0.11583</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Light smoker (vs never)</td>
+<td style="text-align: left;">1.16 (1.11 to 1.20)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Moderate smoker (vs never)</td>
+<td style="text-align: left;">1.35 (1.10 to 1.66)</td>
+<td style="text-align: left;">0.00439</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Heavy smoker (vs never)</td>
+<td style="text-align: left;">1.40 (1.05 to 1.88)</td>
+<td style="text-align: left;">0.02169</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Missing smoking status (vs never)</td>
+<td style="text-align: left;">0.95 (0.91 to 0.99)</td>
+<td style="text-align: left;">0.01127</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 0-2 years (vs no diabetes)</td>
+<td style="text-align: left;">0.94 (0.88 to 0.99)</td>
+<td style="text-align: left;">0.02286</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 2-5 years (vs no diabetes)</td>
+<td style="text-align: left;">0.98 (0.93 to 1.02)</td>
+<td style="text-align: left;">0.29880</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 5-10 years (vs no diabetes)</td>
+<td style="text-align: left;">1.15 (1.11 to 1.19)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 10-20 years (vs no diabetes)</td>
+<td style="text-align: left;">1.28 (1.24 to 1.33)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 20+ years (vs no diabetes)</td>
+<td style="text-align: left;">1.45 (1.38 to 1.53)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">History of depression</td>
+<td style="text-align: left;">1.34 (1.30 to 1.38)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">History of traumatic brain injury</td>
+<td style="text-align: left;">1.23 (1.11 to 1.36)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">High LDL cholesterol</td>
+<td style="text-align: left;">1.02 (1.00 to 1.04)</td>
+<td style="text-align: left;">0.07229</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="model-4.-fully-adjusted" class="level4">
+<h4 class="anchored" data-anchor-id="model-4.-fully-adjusted">Model 4. Fully adjusted</h4>
+<p>Adjustment included both the sociodemographic factors and the dementia risk factors.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 28%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: left;">Hazard ratio (95% CI)</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Advanced CKD (vs control)</td>
+<td style="text-align: left;">1.11 (1.08 to 1.14)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age at index (per year)</td>
+<td style="text-align: left;">1.11 (1.11 to 1.11)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Female (vs male)</td>
+<td style="text-align: left;">1.08 (1.05 to 1.10)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">South Asian (vs White)</td>
+<td style="text-align: left;">0.83 (0.77 to 0.89)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Black (vs White)</td>
+<td style="text-align: left;">1.07 (0.99 to 1.15)</td>
+<td style="text-align: left;">0.10783</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other ethnicity (vs White)</td>
+<td style="text-align: left;">0.66 (0.53 to 0.83)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mixed ethnicity (vs White)</td>
+<td style="text-align: left;">0.90 (0.71 to 1.14)</td>
+<td style="text-align: left;">0.38472</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing ethnicity (vs White)</td>
+<td style="text-align: left;">0.75 (0.59 to 0.95)</td>
+<td style="text-align: left;">0.01704</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">IMD quintile (per quintile increase)</td>
+<td style="text-align: left;">1.05 (1.04 to 1.06)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hypertension</td>
+<td style="text-align: left;">0.92 (0.90 to 0.94)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hearing impairment</td>
+<td style="text-align: left;">1.02 (0.99 to 1.04)</td>
+<td style="text-align: left;">0.20767</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Visual impairment</td>
+<td style="text-align: left;">1.03 (1.00 to 1.05)</td>
+<td style="text-align: left;">0.01895</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Previous stroke or TIA</td>
+<td style="text-align: left;">1.45 (1.41 to 1.50)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol use within recommended limits (vs none)</td>
+<td style="text-align: left;">0.93 (0.90 to 0.97)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol use above recommended limits (vs none)</td>
+<td style="text-align: left;">0.93 (0.89 to 0.98)</td>
+<td style="text-align: left;">0.00498</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Previous harmful alcohol use (vs none)</td>
+<td style="text-align: left;">1.22 (1.12 to 1.32)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Missing alcohol use (vs none)</td>
+<td style="text-align: left;">0.98 (0.94 to 1.02)</td>
+<td style="text-align: left;">0.36678</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ex-smoker (vs never)</td>
+<td style="text-align: left;">1.03 (1.00 to 1.05)</td>
+<td style="text-align: left;">0.02543</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Light smoker (vs never)</td>
+<td style="text-align: left;">1.14 (1.10 to 1.19)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Moderate smoker (vs never)</td>
+<td style="text-align: left;">1.32 (1.07 to 1.62)</td>
+<td style="text-align: left;">0.00906</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Heavy smoker (vs never)</td>
+<td style="text-align: left;">1.38 (1.03 to 1.84)</td>
+<td style="text-align: left;">0.02927</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missing smoking status (vs never)</td>
+<td style="text-align: left;">0.95 (0.91 to 0.99)</td>
+<td style="text-align: left;">0.02871</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 0-2 years (vs no diabetes)</td>
+<td style="text-align: left;">0.94 (0.88 to 0.99)</td>
+<td style="text-align: left;">0.02493</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 2-5 years (vs no diabetes)</td>
+<td style="text-align: left;">0.98 (0.93 to 1.02)</td>
+<td style="text-align: left;">0.30650</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 5-10 years (vs no diabetes)</td>
+<td style="text-align: left;">1.15 (1.11 to 1.20)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diabetes duration 10-20 years (vs no diabetes)</td>
+<td style="text-align: left;">1.29 (1.25 to 1.34)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diabetes duration 20+ years (vs no diabetes)</td>
+<td style="text-align: left;">1.48 (1.40 to 1.56)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">History of depression</td>
+<td style="text-align: left;">1.32 (1.28 to 1.36)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">History of traumatic brain injury</td>
+<td style="text-align: left;">1.24 (1.11 to 1.37)</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">High LDL cholesterol</td>
+<td style="text-align: left;">1.02 (1.00 to 1.04)</td>
+<td style="text-align: left;">0.12263</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="proportional-hazards-check-for-the-full-model" class="level4">
+<h4 class="anchored" data-anchor-id="proportional-hazards-check-for-the-full-model">Proportional-hazards check for the full model</h4>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Chi-squared</th>
+<th style="text-align: right;">df</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">is_case</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.46825</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">index_date_age</td>
+<td style="text-align: right;">3.62</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.05724</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">gender</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.50731</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ethnicity_5cat</td>
+<td style="text-align: right;">4.48</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">0.48220</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">imd_quintile</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.98948</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_hypertension</td>
+<td style="text-align: right;">33.54</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_efi_hearing_impairment</td>
+<td style="text-align: right;">2.08</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.14894</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_efi_visual_impairment</td>
+<td style="text-align: right;">5.92</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.01493</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_stroke_tia</td>
+<td style="text-align: right;">19.61</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alcohol_cat</td>
+<td style="text-align: right;">23.94</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">smoking_cat_for_model</td>
+<td style="text-align: right;">15.26</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">0.00931</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">diabetes_duration_cat</td>
+<td style="text-align: right;">80.39</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pre_index_date_depression_all</td>
+<td style="text-align: right;">25.07</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pre_index_date_tbi</td>
+<td style="text-align: right;">1.83</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.17558</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">high_ldl_combined</td>
+<td style="text-align: right;">2.13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">0.14418</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GLOBAL</td>
+<td style="text-align: right;">192.46</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Scaled Schoenfeld residuals for advanced CKD in the full model.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Scaled Schoenfeld residuals for pre-index hypertension in the full model.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Scaled Schoenfeld residuals for pre-index stroke or TIA in the full model.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Scaled Schoenfeld residuals for age in the full model.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Scaled Schoenfeld residuals for alcohol category in the full model.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Scaled Schoenfeld residuals for diabetes duration in the full model.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Analysis-outputs_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Scaled Schoenfeld residuals for pre-index depression in the full model.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="jetsam" class="level2">
+<h2 class="anchored" data-anchor-id="jetsam">Jetsam</h2>
+<section id="some-other-various-ouptuts-are-summarised-below" class="level3">
+<h3 class="anchored" data-anchor-id="some-other-various-ouptuts-are-summarised-below">Some other various ouptuts are summarised below:</h3>
+<p>Concordance between dementia diagnosis and Alzheimer’s medication prescription is reported in the table below.</p>
+<div class="cell">
+<div id="tbl-dementia-concordance" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dementia-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Dementia Concordance
+</figcaption>
+<div aria-describedby="tbl-dementia-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-a8e640ae{width:2.052in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b81c9545{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-557f6f77{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c51f903a{width:2.052in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-41ba9c88{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4a9fde93{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-977c2e72{width:2.052in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-46501dd6{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7db6a1fd{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-a8e640ae"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Post-index dementia code</span></p></th><th class="cl-b81c9545"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication absent</span></p></th><th class="cl-557f6f77"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication present</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-c51f903a"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Absent</span></p></td><td class="cl-41ba9c88"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">437,404</span></p></td><td class="cl-4a9fde93"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">653</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-977c2e72"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Present</span></p></td><td class="cl-46501dd6"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">49,431</span></p></td><td class="cl-7db6a1fd"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">15,865</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Concordance between hypertension diagnosis and anti-hypertensive medication prescription (ACEi, ARB, CCB, thiazide, K-sparing diuretics) is reported in the table below.</p>
+<div class="cell">
+<div id="tbl-hypertension-concordance" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hypertension-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Hypertension Concordance
+</figcaption>
+<div aria-describedby="tbl-hypertension-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-3dd8bb69{width:2.298in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b81c9545{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-557f6f77{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8a775e3b{width:2.298in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-41ba9c88{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4a9fde93{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-20e90e9e{width:2.298in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-46501dd6{width:1.525in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7db6a1fd{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-3dd8bb69"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Post-index hypertension code</span></p></th><th class="cl-b81c9545"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication absent</span></p></th><th class="cl-557f6f77"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Medication present</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-8a775e3b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Absent</span></p></td><td class="cl-41ba9c88"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">145,180</span></p></td><td class="cl-4a9fde93"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">64,087</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-20e90e9e"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Present</span></p></td><td class="cl-46501dd6"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">9,641</span></p></td><td class="cl-7db6a1fd"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">284,445</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -10,7 +10,7 @@ cprd = CPRDData$new(cprdEnv = "nondiabetes-jun2024",cprdConf = "C:\\Users\\rk535
 codesets = cprd$codesets()
 codes = codesets$getAllCodeSetVersion(v = "01/06/2024")
 
-draft_suffix <- "pen1_eGFR60+"
+draft_suffix <- "pen1_eGFR60+_no_dementia_exclusion"
 
 # Read dementia-medication product-code lists locally
 

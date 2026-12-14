@@ -17,7 +17,7 @@ codesets = cprd$codesets()
 codes = codesets$getAllCodeSetVersion(v = "01/06/2024")
 
 analysis_prefix = "rk_ckd"
-draft_suffix <- "pen1_eGFR60+"
+draft_suffix <- "pen1_eGFR60+_no_dementia_exclusion"
 
 analysis = cprd$analysis(analysis_prefix)
 
