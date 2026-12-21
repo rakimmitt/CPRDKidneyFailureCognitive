@@ -17,10 +17,9 @@ diabetes_2024 %>% count(ethnicity_5cat)
 
 ###
 
-column_name <- "preegfr""
+column_name <- "prebmidatediff"
 
-diabetes_2024 %>%
-filter(is_case == 0) %>%
+combined_2024 %>%
   summarise(
     n_observed = sum(!is.na(.data[[column_name]])),
     n_missing = sum(is.na(.data[[column_name]])),
@@ -326,6 +325,8 @@ filter(is_case == 0) %>%
 
 colnames(nondiabetes_2024)[grepl("rdd", colnames(nondiabetes_2024))]
 
+colnames(combined_2024)[grepl("bmi", colnames(combined_2024))]
+
 # Age at diagnosis of dementia
 
 combined_2024 <- combined_2024 %>%
@@ -343,7 +344,7 @@ combined_2024 %>%
  summarise(
    n_records = n(),
    n_patients = n_distinct(patid),
-   mean_age_at_dementia_diagnosis = mean(age_at_dementia_diagnosis, na.rm = TRUE),
+   mean_prebmidatediff = mean(age_at_dementia_diagnosis, na.rm = TRUE),
    sd_age_at_dementia_diagnosis = sd(age_at_dementia_diagnosis, na.rm = TRUE),
    median_age_at_dementia_diagnosis = median(age_at_dementia_diagnosis, na.rm = TRUE),
    iqr_age_at_dementia_diagnosis = IQR(age_at_dementia_diagnosis, na.rm = TRUE),
@@ -373,3 +374,39 @@ combined_2024 %>%
     is.na(post_index_date_first_alzheimers),
     is.na(post_index_date_first_alldementia)
   )
+
+
+combined_2024 %>%
+  dplyr::summarise(
+    n_records = nrow(combined_2024),
+
+    n_cases = sum(is_case == 1, na.rm = TRUE),
+
+    n_controls = sum(is_case == 0, na.rm = TRUE),
+
+    n_cases_unclassified = sum(
+      is_case == 1 & is.na(advanced_ckd_subgroup),
+      na.rm = TRUE
+    ),
+
+    n_controls_classified = sum(
+      is_case == 0 & !is.na(advanced_ckd_subgroup),
+      na.rm = TRUE
+    ),
+
+    n_ambiguous_krt = sum(
+      advanced_ckd_subgroup == "ambiguous_krt",
+      na.rm = TRUE
+    ),
+
+    n_krt_after_index = sum(
+      krt_date_after_index,
+      na.rm = TRUE
+    ),
+
+    n_krt_on_index = sum(
+      latest_krt_date == index_date,
+      na.rm = TRUE
+    )
+  ) %>%
+  print(width = Inf)

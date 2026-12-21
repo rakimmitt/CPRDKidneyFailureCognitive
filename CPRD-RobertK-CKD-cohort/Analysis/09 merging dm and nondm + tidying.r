@@ -684,6 +684,92 @@ combined_2024 <- combined_2024 %>%
     )
   )
 
+# Define renal-limited kidney disease and longstanding diabetes
+
+renal_limited_dx <- paste0(
+  "pre_index_date_",
+  c("adpkd", "alport", "antigbm", "fsgs", "igan",
+    "gn_nos", "mcd", "membranous", "other_pkd")
+)
+
+systemic_renal_dx <- paste0(
+  "pre_index_date_",
+  c("aav", "fabry", "mpgn", "sle")
+)
+
+nondiabetes_renal_dx <- paste0(
+  "pre_index_date_",
+  c("aav", "fabry", "mpgn", "sle", "adpkd", "alport", "antigbm", "fsgs", "igan",
+    "gn_nos", "mcd", "membranous", "other_pkd")
+)
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    pre_index_renal_limited_dx = as.integer(
+      is_case == 1L &
+      dm_at_index == 0L &
+      if_any(all_of(renal_limited_dx), ~ .x %in% 1L) &
+      !if_any(all_of(systemic_renal_dx), ~ .x %in% 1L)
+    ),
+
+    pre_index_diabetes_10plus_likelydn = as.integer(
+      is_case == 1L &
+      dm_at_index == 1L &
+      !is.na(dm_dur_all) &
+      !if_any(all_of(nondiabetes_renal_dx), ~ .x %in% 1L) &
+      dm_dur_all >= 10
+    ),
+
+    pre_index_nondiabetes_renal_dx = as.integer(
+      is_case == 1L &
+      if_any(all_of(nondiabetes_renal_dx), ~ .x %in% 1L)
+    ),
+
+    advanced_ckd_cause_group = case_when(
+      pre_index_renal_limited_dx == 1L ~ "Renal-limited",
+      is_case == 1L & pre_index_diabetes_10plus_likelydn == 1L ~
+        "Presumed diabetic nephropathy (diabetes 10+ years)",
+      is_case == 1L ~ "Other advanced CKD",
+      is_case == 0L ~ "Control"
+    ),
+
+    advanced_ckd_cause_group = factor(
+      advanced_ckd_cause_group,
+      levels = c(
+        "Control",
+        "Renal-limited",
+        "Presumed diabetic nephropathy (diabetes 10+ years)",
+        "Other advanced CKD"
+      )
+    )
+  )
+
+  # Categorise pre-index BMI (to avoid large numbers of missing values)
+
+combined_2024 <- combined_2024 %>%
+  mutate(bmi_cat = case_when(
+      is.na(prebmi) ~ "Missing",
+      prebmi < 20 ~ "<20",
+      prebmi < 25 ~ "20-25",
+      prebmi < 30 ~ "25-30",
+      prebmi < 40 ~ "30-40",
+      prebmi >= 40 ~ "40+"
+    ),
+
+    bmi_cat = factor(
+      bmi_cat,
+      levels = c(
+        "20-25",
+        "<20",
+        "25-30",
+        "30-40",
+        "40+",
+        "Missing"
+      ),
+      ordered = FALSE
+    )
+  )
+
 # Save dataset with today's date in the filename for version control
 
 today <- format(Sys.Date(), "%d%m%Y")

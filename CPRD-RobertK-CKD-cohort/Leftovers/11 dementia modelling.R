@@ -5,10 +5,10 @@ library(patchwork)
 
 # Preferences - may need to change input file when dataset updated
 
+cohort_file <- "C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/18122026_combined_ckd_cohort.Rda"
 endpoint <- "diagnosis_or_medication" # use either (dementia) "diagnosis_only" or "diagnosis_or_medication"
 max_follow_up_years <- Inf # use Inf for full follow-up, or a finite number of years such as 5L
 output_suffix <- if (is.infinite(max_follow_up_years)) {"_full_followup"} else {paste0("_", max_follow_up_years, "y")}
-cohort_file <- "C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/17122026_combined_ckd_cohort.Rda"
 output_dir <- "C:/Users/rk535/OneDrive/1 - PhD/Data Science/CPRD/Github clone/CPRDKidneyFailureCognitive/CPRD-RobertK-CKD-cohort/Outputs/R tables"
 risk_table_interval <- 2      # years between number-at-risk columns
 
@@ -34,16 +34,7 @@ save_output <- function(object, name) {
 }
 
 # Load the cohort
-cohort_objects <- new.env()
-loaded_names <- load(cohort_file, envir = cohort_objects)
-if ("combined_2024" %in% loaded_names) {
-  combined_2024 <- cohort_objects$combined_2024
-} else if (length(loaded_names) == 1L) {
-  combined_2024 <- cohort_objects[[loaded_names]]
-} else {
-  stop("The Rda contains multiple objects and none is named combined_2024.")
-}
-rm(cohort_objects)
+load(cohort_file)
 
 # Each row is a patient-index record. A patient can contribute at multiple dates.
 date_vars <- c(
@@ -465,7 +456,7 @@ save_output(ph_check_subgroup, "ph_check_subgroup")
 
 # Render the Quarto report with the specified parameters. The report will read the saved RDS files.
 quarto::quarto_render(
-  input = "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\Analysis outputs.qmd",
+  input = "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\Analysis_outputs_tidy.qmd",
   output_format = "html",
   output_file = paste0(format(Sys.Date(), "%Y%m%d"),"dementia_", endpoint, output_suffix, ".html"),
   execute_params = list(

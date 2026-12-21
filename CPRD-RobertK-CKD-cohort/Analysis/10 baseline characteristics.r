@@ -1,16 +1,21 @@
 #Setup
-library(tidyverse)
-library(aurum)
-library(EHRBiomarkr)
-library(ggplot2)
-library(quarto)
-library(flextable)
+library(dplyr)
+library(tidyr)
 rm(list=ls())
 
 # Load in combined cohort (NB may need to update cohort names if the files are updated)
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/18122026_combined_ckd_cohort.Rda")
-combined_2024 <- get(loaded_file[1])
+cohort_file <- "C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/21122026_combined_ckd_cohort.Rda"
+output_dir <- "C:/Users/rk535/OneDrive/1 - PhD/Data Science/CPRD/Github clone/CPRDKidneyFailureCognitive/CPRD-RobertK-CKD-cohort/Outputs/R tables"
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+if (!"combined_2024" %in% load(cohort_file)) stop("Expected combined_2024 in ", cohort_file)
+cause_levels <- c("Control", "Renal-limited", "Presumed diabetic nephropathy (diabetes 10+ years)", "Other advanced CKD")
+if (!"advanced_ckd_cause_group" %in% names(combined_2024))
+  stop("Select the cohort saved after adding advanced_ckd_cause_group in script 09.")
+combined_2024$advanced_ckd_cause_group <- factor(
+  combined_2024$advanced_ckd_cause_group, levels = cause_levels, ordered = FALSE)
+stopifnot(!anyNA(combined_2024$advanced_ckd_cause_group),
+          all((combined_2024$advanced_ckd_cause_group == "Control") == (combined_2024$is_case == 0)))
 
 today <- format(Sys.Date(), "%d%m%Y")
 
@@ -124,6 +129,18 @@ n_percent <- function(x) {
   )
 }
 
+# Count (%) using a specified denominator
+
+n_percent_denominator <- function(x, denominator) {
+  count <- sum(x, na.rm = TRUE)
+
+  sprintf(
+    "%s (%.1f%%)",
+    format(count, big.mark = ",", trim = TRUE),
+    100 * count / denominator
+  )
+}
+
 # Mean (SD), excluding missing values
 mean_sd <- function(x) {
   if (all(is.na(x))) {
@@ -164,15 +181,43 @@ cohort_totals <- summary_data %>%
 
 print(cohort_totals)
 
+# Calculate denominators for CKD cause group row percentages
+
+cause_totals <- table(summary_data$advanced_ckd_cause_group)
+
 # Calculate statistics for the four groups
 
-group_statistics <- summary_data %>%
-  group_by(cohort, dementia_group, column) %>%
+baseline_stats <- function(grouped_data) grouped_data %>%
   summarise(
     subgroup_n = n(),
+    `CKD group: Control` = n_percent_denominator(advanced_ckd_cause_group == "Control", cause_totals[["Control"]]),
+    `CKD group: Renal-limited` = n_percent_denominator(advanced_ckd_cause_group == "Renal-limited", cause_totals[["Renal-limited"]]),
+    `CKD group: Presumed diabetic nephropathy` = n_percent_denominator(advanced_ckd_cause_group == "Presumed diabetic nephropathy (diabetes 10+ years)", cause_totals[["Presumed diabetic nephropathy (diabetes 10+ years)"]]),
+    `CKD group: Other advanced CKD` = n_percent_denominator(advanced_ckd_cause_group == "Other advanced CKD", cause_totals[["Other advanced CKD"]]),
 
     `Mean age (SD)` =
       mean_sd(index_date_age),
+
+    `Mean BMI, kg/m² (SD)` =
+      mean_sd(prebmi),
+
+    `BMI: <20` =
+      n_percent(bmi_cat == "<20"),
+
+    `BMI: 20-25` =
+      n_percent(bmi_cat == "20-25"),
+
+    `BMI: 25-30` =
+      n_percent(bmi_cat == "25-30"),
+
+    `BMI: 30-40` =
+      n_percent(bmi_cat == "30-40"),
+
+    `BMI: 40+` =
+      n_percent(bmi_cat == "40+"),
+
+    `BMI: Missing` =
+      n_percent(bmi_cat == "Missing"),
 
     `Male` =
       n_percent(male),
@@ -259,7 +304,11 @@ group_statistics <- summary_data %>%
       median_iqr(follow_up_years),
 
     .groups = "drop"
-  ) %>%
+  )
+
+group_statistics <- summary_data %>%
+  group_by(cohort, dementia_group, column) %>%
+  baseline_stats() %>%
   left_join(
     cohort_totals %>% select(cohort, cohort_n),
     by = "cohort"
@@ -286,7 +335,10 @@ summary_table <- group_statistics %>%
   select(
     column,
     n,
+    starts_with("CKD group:"),
     `Mean age (SD)`,
+    `Mean BMI, kg/m² (SD)`,
+    starts_with("BMI: "),
     `Male`,
     `White ethnicity`,
     `Never smoker`,
@@ -322,8 +374,21 @@ summary_table <- group_statistics %>%
 
 print(summary_table, n = Inf, width = Inf)
 
-saveRDS(summary_table, file = paste0("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_baseline_characteristics.rds"))
-print(paste0("Saved as: C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_baseline_characteristics.rds"))
+# Same statistics and record denominators, without stratifying by subsequent dementia.
+baseline_by_cause <- summary_data %>%
+  group_by(advanced_ckd_cause_group, .drop = FALSE) %>%
+  baseline_stats() %>%
+  select(-starts_with("CKD group:")) %>%
+  mutate(Records = format(subgroup_n, big.mark = ",", trim = TRUE), .before = subgroup_n) %>%
+  select(-subgroup_n) %>%
+  pivot_longer(-advanced_ckd_cause_group, names_to = "Characteristic", values_to = "Value") %>%
+  pivot_wider(names_from = advanced_ckd_cause_group, values_from = Value) %>%
+  select(Characteristic, all_of(cause_levels))
+
+print(baseline_by_cause, n = Inf, width = Inf)
+saveRDS(baseline_by_cause, file.path(output_dir, paste0(today, "_baseline_by_cause.rds")))
+
+saveRDS(summary_table, file.path(output_dir, paste0(today, "_baseline_characteristics.rds")))
 
 # Report missing data separately
 
@@ -332,6 +397,7 @@ missing_data_table <- summary_data %>%
   summarise(
     n_records = n(),
     missing_age = sum(is.na(index_date_age)),
+    missing_bmi = sum(is.na(prebmi)),    
     missing_gender = sum(is.na(male)),
     missing_ethnicity = sum(is.na(white)),
     missing_smoking = sum(is.na(never_smoker)),
@@ -346,8 +412,7 @@ missing_data_table <- summary_data %>%
 
 print(missing_data_table, n = Inf, width = Inf)
 
-saveRDS(missing_data_table, file = paste0("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_missing_data.rds"))
-print(paste0("Saved as: C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_missing_data.rds"))
+saveRDS(missing_data_table, file.path(output_dir, paste0(today, "_missing_data.rds")))
 
 dementia_concordance <- with(
   combined_2024,
@@ -372,5 +437,11 @@ dementia_concordance_df <- data.frame(
   check.names = FALSE
 )
 
-saveRDS(dementia_concordance_df, file = paste0("C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_dementia_concordance.rds"))
-print(paste0("Saved as: C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\R tables\\", today, "_dementia_concordance.rds"))
+saveRDS(dementia_concordance_df, file.path(output_dir, paste0(today, "_dementia_concordance.rds")))
+
+
+# Keep the report tables together and select them using the cohort filename.
+saveRDS(list(overall = summary_table, by_cause = baseline_by_cause,
+             missing = missing_data_table, concordance = dementia_concordance_df,
+             cohort = basename(cohort_file), records = nrow(combined_2024)),
+        file.path(output_dir, paste0(basename(cohort_file), "_baseline.rds")))
