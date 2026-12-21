@@ -11,7 +11,7 @@ cprd = CPRDData$new(cprdEnv = "diabetes-jun2024",cprdConf = "C:\\Users\\rk535\\O
 codesets = cprd$codesets()
 codes = codesets$getAllCodeSetVersion(v = "01/06/2024")
 
-draft_suffix <- "pen1_eGFR60+_no_dementia_exclusion"
+draft_suffix <- "pen1_eGFR60+_alldem"
 
 ############################################################################################
 

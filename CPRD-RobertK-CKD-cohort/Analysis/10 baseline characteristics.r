@@ -9,7 +9,7 @@ rm(list=ls())
 
 # Load in combined cohort (NB may need to update cohort names if the files are updated)
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/07122026_combined_ckd_cohort.Rda")
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/18122026_combined_ckd_cohort.Rda")
 combined_2024 <- get(loaded_file[1])
 
 today <- format(Sys.Date(), "%d%m%Y")

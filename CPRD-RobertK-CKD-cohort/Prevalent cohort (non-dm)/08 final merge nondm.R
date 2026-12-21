@@ -11,7 +11,7 @@ codesets = cprd$codesets()
 codes = codesets$getAllCodeSetVersion(v = "01/06/2024")
 
 analysis_prefix <- "rk_ckd"
-draft_suffix <- "pen1_eGFR60+_no_dementia_exclusion"
+draft_suffix <- "pen1_eGFR60+_alldem" # age penalty = 1, all controls have eGFR 60 on most recent reading pre_index, 3/12 dementia exclusion removed
 
 ############################################################################################
 

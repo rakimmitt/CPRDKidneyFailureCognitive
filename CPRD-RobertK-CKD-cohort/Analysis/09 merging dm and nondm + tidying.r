@@ -12,10 +12,10 @@ library(ggplot2)
 
 # Load in both cohorts - NB may need to update cohort names if the files are updated
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/05122026_matched_ckd_cohort_dm.Rda")
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/17122026_matched_ckd_cohort_dm.Rda")
 diabetes_2024 <- get(loaded_file[1])
 
-loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/05122026_matched_ckd_cohort_nondm.Rda")
+loaded_file <- load("C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/18122026_matched_ckd_cohort_nondm.Rda")
 nondiabetes_2024 <- get(loaded_file[1])
 
 today <- format(Sys.Date(), "%d%m%Y")
@@ -521,6 +521,166 @@ combined_2024 <- combined_2024 %>%
       is.na(post_index_date_first_vascular_dementia),
       post_index_date_first_alzheimers,
       as.Date(NA)
+    )
+  )
+
+# Create hypertension duration variable (in years) based on earliest pre-index hypertension date or anti-hypertensive prescription and index date
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    pre_index_earliest_antihypertensive = pmin(
+      pre_index_date_earliest_ace_inhibitors,
+      pre_index_date_earliest_arb,
+      pre_index_date_earliest_ca_channel_blockers,
+      pre_index_date_earliest_thiazide_diuretics,
+      na.rm = TRUE
+    ),
+
+    pre_index_earliest_hypertension_combined = pmin(
+      pre_index_date_earliest_hypertension,
+      pre_index_earliest_antihypertensive,
+      na.rm = TRUE
+    ),
+
+    duration_hypertension = as.numeric(
+      difftime(
+        index_date,
+        pre_index_date_earliest_hypertension,
+        units = "days"
+      )
+    ) / 365.25,
+
+    duration_hypertension_combined = as.numeric(
+      difftime(
+        index_date,
+        pre_index_earliest_hypertension_combined,
+        units = "days"
+      )
+    ) / 365.25,
+
+    hypertension_duration_cat = cut(
+      duration_hypertension_combined,
+      breaks = c(0, 5, 10, 20, Inf),
+      labels = c("0-5", "5-10", "10-20", "20+"),
+      right = FALSE
+    ),
+
+    hypertension_duration_cat = case_when(
+      is.na(pre_index_earliest_hypertension_combined) ~ "No hypertension",
+      TRUE ~ as.character(hypertension_duration_cat)
+    ),
+
+    hypertension_duration_cat = factor(
+      hypertension_duration_cat,
+      levels = c(
+        "No hypertension",
+        "0-5",
+        "5-10",
+        "10-20",
+        "20+"
+      ),
+      ordered = FALSE
+    )
+  )
+
+# Creat advanced CKD subgroup variable based on pre-index KRT dates and index date CKD stage, with a category for ambiguous KRT dates
+
+combined_2024 <- combined_2024 %>%
+  mutate(
+    # Check for unexpected post-index KRT dates
+    krt_date_after_index = if_any(
+      c(
+        pre_index_date_latest_transplant,
+        pre_index_date_latest_haemodialysis,
+        pre_index_date_latest_peritoneal_dialysis
+      ),
+      ~ !is.na(.x) & .x > index_date
+    ),
+
+    # Retain KRT dates up to and including the index date
+    latest_transplant = if_else(
+      pre_index_date_latest_transplant <= index_date,
+      pre_index_date_latest_transplant,
+      as.Date(NA)
+    ),
+
+    latest_hd = if_else(
+      pre_index_date_latest_haemodialysis <= index_date,
+      pre_index_date_latest_haemodialysis,
+      as.Date(NA)
+    ),
+
+    latest_pd = if_else(
+      pre_index_date_latest_peritoneal_dialysis <= index_date,
+      pre_index_date_latest_peritoneal_dialysis,
+      as.Date(NA)
+    ),
+
+    # Most recent KRT date
+    latest_krt_date = pmax(
+      latest_transplant,
+      latest_hd,
+      latest_pd,
+      na.rm = TRUE
+    ),
+
+    # Identify modalities occurring on the most recent date
+    transplant_latest = !is.na(latest_transplant) &
+      latest_transplant == latest_krt_date,
+
+    hd_latest = !is.na(latest_hd) &
+      latest_hd == latest_krt_date,
+
+    pd_latest = !is.na(latest_pd) &
+      latest_pd == latest_krt_date,
+
+    # Retain for auditing same-day ties
+    n_latest_krt = transplant_latest + hd_latest + pd_latest,
+
+    # Assign subgroup, resolving ties transplant > HD > PD > CKD stage 5 without KRT > CKD stage 4, else NA
+    advanced_ckd_subgroup = case_when(
+      transplant_latest ~ "transplant",
+      hd_latest ~ "haemodialysis",
+      pd_latest ~ "peritoneal_dialysis",
+      index_date_ckd_stage == 5 ~ "ckd5_nokrt",
+      index_date_ckd_stage == 4 ~ "ckd4",
+      TRUE ~ NA_character_
+    ),
+
+    advanced_ckd_subgroup = factor(
+      advanced_ckd_subgroup,
+      levels = c(
+        "ckd4",
+        "ckd5_nokrt",
+        "haemodialysis",
+        "peritoneal_dialysis",
+        "transplant"
+      ),
+      ordered = FALSE
+    )
+  ) %>%
+  
+  # Exclude controls with evidence of advanced CKD or KRT
+  filter(!(is_case == 0 & !is.na(advanced_ckd_subgroup)))
+
+  combined_2024 <- combined_2024 %>%
+  mutate(
+    advanced_ckd_subgroup = case_when(
+      is_case == 0 ~ "control",
+      TRUE ~ as.character(advanced_ckd_subgroup)
+    ),
+
+    advanced_ckd_subgroup = factor(
+      advanced_ckd_subgroup,
+      levels = c(
+        "control",
+        "ckd4",
+        "ckd5_nokrt",
+        "haemodialysis",
+        "peritoneal_dialysis",
+        "transplant"
+      ),
+      ordered = FALSE
     )
   )
 

@@ -1,14 +1,16 @@
 library(dplyr)
 library(ggplot2)
 library(survival)
+library(patchwork)
 
 # Preferences - may need to change input file when dataset updated
 
 endpoint <- "diagnosis_or_medication" # use either (dementia) "diagnosis_only" or "diagnosis_or_medication"
-max_follow_up_years <- Inf # use Inf for full follow-up, or a finite number of years
+max_follow_up_years <- Inf # use Inf for full follow-up, or a finite number of years such as 5L
 output_suffix <- if (is.infinite(max_follow_up_years)) {"_full_followup"} else {paste0("_", max_follow_up_years, "y")}
-cohort_file <- "C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/07122026_combined_ckd_cohort.Rda"
+cohort_file <- "C:/Users/rk535/OneDrive - University of Exeter/CPRD/2024/Raw data/17122026_combined_ckd_cohort.Rda"
 output_dir <- "C:/Users/rk535/OneDrive/1 - PhD/Data Science/CPRD/Github clone/CPRDKidneyFailureCognitive/CPRD-RobertK-CKD-cohort/Outputs/R tables"
+risk_table_interval <- 2      # years between number-at-risk columns
 
 summary_years <- c(1, 5, 10)
 summary_years <- summary_years[summary_years <= max_follow_up_years]
@@ -58,24 +60,24 @@ flag_vars <- c(
 
 sociodemographic <- c("index_date_age", "gender", "ethnicity_5cat", "imd_quintile")
 
-risk_factors <- c("index_date_age", "pre_index_date_hypertension", "pre_index_date_efi_hearing_impairment",
+risk_factors <- c("index_date_age", "hypertension_duration_cat", "pre_index_date_efi_hearing_impairment",
   "pre_index_date_efi_visual_impairment", "pre_index_date_stroke_tia", "alcohol_cat",
   "smoking_cat_for_model", "diabetes_duration_cat", "pre_index_date_depression_all",
   "pre_index_date_tbi", "high_ldl_combined")
 
 # Placeholder subset for playing around
 
-for_modification <- c("index_date_age", "pre_index_date_hypertension")
+for_modification <- c("index_date_age")
 
 # Full list of covariates for the final model
 
 full <- c("index_date_age", "gender", "ethnicity_5cat", "imd_quintile",
-  "pre_index_date_hypertension", "pre_index_date_efi_hearing_impairment",
+  "hypertension_duration_cat", "pre_index_date_efi_hearing_impairment",
   "pre_index_date_efi_visual_impairment", "pre_index_date_stroke_tia",
   "alcohol_cat", "smoking_cat_for_model", "diabetes_duration_cat",
   "pre_index_date_depression_all", "pre_index_date_tbi", "high_ldl_combined")
 
-required <- c(date_vars, flag_vars, sociodemographic, risk_factors, "patid", "is_case")
+required <- c(date_vars, flag_vars, sociodemographic, risk_factors, "patid", "is_case", "advanced_ckd_subgroup")
 missing_cols <- setdiff(required, names(combined_2024))
 if (length(missing_cols)) stop("Missing cohort columns: ", paste(missing_cols, collapse = ", "))
 
@@ -115,6 +117,10 @@ for (outcome in names(outcome_dates)) {
   message("Running analysis for: ", outcome)
 
   outcome_column <- outcome_dates[[outcome]]
+
+  outcome_label <- c(alldementia = "dementia",
+                     alzheimers  = "Alzheimer's dementia",
+                     vascular    = "vascular dementia")[[outcome]]
 
 # Require both administrative end dates. The selected endpoint and death must
 # occur strictly after index. Events on the last observed day count.
@@ -177,7 +183,7 @@ curve_data <- function(fit, probability) {
 curve_plot <- function(points, y_label) {
   ggplot(points, aes(time, probability, colour = group)) +
     geom_step(direction = "hv", linewidth = 0.8) +
-    scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
+    scale_y_continuous(labels = scales::label_percent()) +
     scale_colour_manual(values = c("Matched controls" = "#0072B2", "Advanced CKD" = "#D55E00")) +
     labs(x = "Years since index date", y = y_label, colour = NULL) +
     theme_minimal(base_size = 12) +
@@ -186,41 +192,141 @@ curve_plot <- function(points, y_label) {
 
 # Save a plot and estimates at the chosen years. The risk set includes
 # events and censorings on the landmark day. Omit estimates beyond follow-up.
-save_curve <- function(fit, probability, follow_up, name, y_label) {
-  points <- curve_data(fit, probability)
-  save_output(curve_plot(points, y_label), name)
+group_colours <- c("Matched controls" = "#0072B2", "Advanced CKD" = "#D55E00")
+
+curve_data <- function(fit, probability, lower = NULL, upper = NULL) {
+  groups <- sub("^is_case=", "", names(fit$strata))
+  n_rows <- length(fit$time)
+  points <- tibble(group = rep(groups, as.integer(fit$strata)), time = fit$time,
+                   probability = as.numeric(probability),
+                   lower = if (is.null(lower)) rep(NA_real_, n_rows) else as.numeric(lower),
+                   upper = if (is.null(upper)) rep(NA_real_, n_rows) else as.numeric(upper))
+  if (!is.null(lower)) {
+    # CI limits can be undefined while the estimate is still 0
+    points <- mutate(points, lower = coalesce(lower, probability),
+                     upper = coalesce(upper, probability))
+  }
+  origin <- tibble(group = groups, time = 0, probability = 0,
+                   lower = if (is.null(lower)) NA_real_ else 0,
+                   upper = if (is.null(upper)) NA_real_ else 0)
+  bind_rows(origin, points) %>%
+    mutate(group = factor(group, levels = c("0", "1"), labels = c("Matched controls", "Advanced CKD")))
+}
+
+# Duplicate each change point so the confidence band steps with the curve
+step_ribbon <- function(points) {
+  points <- points %>%
+    arrange(group, time) %>%
+    group_by(group) %>%
+    mutate(prev_lower = lag(lower), prev_upper = lag(upper)) %>%
+    ungroup()
+  bind_rows(
+    points %>% filter(!is.na(prev_lower)) %>%
+      transmute(group, time, lower = prev_lower, upper = prev_upper, step = 0L),
+    points %>% transmute(group, time, lower, upper, step = 1L)
+  ) %>%
+    arrange(group, time, step)
+}
+
+# Records still under follow-up at each time (same definition as the summary tables)
+risk_counts <- function(follow_up, times) {
+  bind_rows(lapply(c("0", "1"), function(code) {
+    t_g <- follow_up[competing_data$is_case == code]
+    tibble(group = code, time = times,
+           n = vapply(times, function(t) sum(t_g >= t), integer(1)))
+  })) %>%
+    mutate(group = factor(group, levels = c("0", "1"), labels = c("Matched controls", "Advanced CKD")))
+}
+
+risk_plot <- function(counts, max_time) {
+  ggplot(counts, aes(time, group, label = prettyNum(n, big.mark = ","), colour = group)) +
+    geom_text(size = 3, show.legend = FALSE) +
+    scale_colour_manual(values = group_colours) +
+    scale_x_continuous(breaks = unique(counts$time)) +
+    scale_y_discrete(limits = rev) +
+    coord_cartesian(xlim = c(0, max_time), clip = "off") +
+    labs(x = NULL, y = NULL, title = "Number at risk") +
+    theme_minimal(base_size = 10) +
+    theme(panel.grid = element_blank(), axis.text.x = element_blank(),
+          plot.title = element_text(size = 10))
+}
+
+curve_plot <- function(points, y_label, counts = NULL) {
+  max_time <- max(points$time)
+  breaks <- if (is.null(counts)) waiver() else unique(counts$time)
+  p <- ggplot(points, aes(time, probability, colour = group))
+  if (any(!is.na(points$lower))) {
+    p <- p + geom_ribbon(data = step_ribbon(points),
+                         aes(x = time, ymin = lower, ymax = upper, fill = group),
+                         inherit.aes = FALSE, alpha = 0.2, colour = NA)
+  }
+  p <- p +
+    geom_step(direction = "hv", linewidth = 0.8) +
+    scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
+    scale_x_continuous(breaks = breaks) +
+    scale_colour_manual(values = group_colours) +
+    scale_fill_manual(values = group_colours) +
+    coord_cartesian(xlim = c(0, max_time)) +
+    labs(x = "Years since index date", y = y_label, colour = NULL, fill = NULL) +
+    theme_minimal(base_size = 12) +
+    theme(legend.position = if (is.null(counts)) "bottom" else "top")
+  if (is.null(counts)) return(p)
+  p / risk_plot(counts, max_time) + plot_layout(heights = c(4, 1))
+}
+
+# Save a plot and estimates at the chosen years. The risk set includes
+# events and censorings on the landmark day. Omit estimates beyond follow-up.
+save_curve <- function(fit, probability, follow_up, name, y_label,
+                       lower = NULL, upper = NULL, risk_table = TRUE) {
+  points <- curve_data(fit, probability, lower, upper)
+  counts <- if (risk_table) {
+    risk_counts(follow_up, seq(0, floor(max(follow_up)), by = risk_table_interval))
+  } else NULL
+  save_output(curve_plot(points, y_label, counts), name)
   estimates <- bind_rows(lapply(levels(points$group), function(g) {
     curve <- points[points$group == g, ]
     group_code <- if (g == "Advanced CKD") "1" else "0"
     times <- follow_up[competing_data$is_case == group_code]
     at_risk <- vapply(summary_years, function(t) sum(times >= t), integer(1))
-    estimate <- curve$probability[findInterval(summary_years, curve$time)]
+    idx <- findInterval(summary_years, curve$time)
     tibble(group = g, years = summary_years, at_risk = at_risk,
-           probability = if_else(at_risk > 0L, estimate, NA_real_))
+           probability = if_else(at_risk > 0L, curve$probability[idx], NA_real_),
+           lower = if_else(at_risk > 0L, curve$lower[idx], NA_real_),
+           upper = if_else(at_risk > 0L, curve$upper[idx], NA_real_))
   }))
   save_output(estimates, paste0(name, "_summary"))
 }
 
 km_dementia <- survfit(Surv(follow_up_years, event_status == 1L) ~ is_case,
-                       data = competing_data, se.fit = FALSE)
+                       data = competing_data,
+                       cluster = patid, robust = TRUE, conf.type = "log-log")
 save_curve(km_dementia, 1 - km_dementia$surv, competing_data$follow_up_years,
-           "km_dementia", "Dementia (1 − KM)")
+           "km_dementia", paste0("Recorded ", outcome_label, " (1 − KM)"),
+           lower = 1 - km_dementia$upper,   # see "Why the limits swap" below
+           upper = 1 - km_dementia$lower)
 
 km_death <- survfit(Surv(mortality_years, death_observed) ~ is_case,
-                    data = competing_data, se.fit = FALSE)
+                    data = competing_data,
+                    cluster = patid, robust = TRUE, conf.type = "log-log")
 save_curve(km_death, 1 - km_death$surv, competing_data$mortality_years,
-           "km_death", "All-cause mortality (1 − KM)")
+           "km_death", "All-cause mortality (1 − KM)",
+           lower = 1 - km_death$upper,
+           upper = 1 - km_death$lower)
 
+# Robust (infinitesimal jackknife) variance clustered on patid, matching the Cox
+# models; logit-transformed pointwise 95% CIs stay within 0 to 1.
 aj <- survfit(Surv(follow_up_years, event_type) ~ is_case, data = competing_data,
-              id = record_id, se.fit = FALSE)
-save_curve(aj, aj$pstate[, match("Dementia", aj$states)], competing_data$follow_up_years,
-           "cif_dementia", "Cumulative incidence of dementia")
+              id = record_id, cluster = patid, conf.type = "logit")
+k <- match("Dementia", aj$states)
+save_curve(aj, aj$pstate[, k], competing_data$follow_up_years,
+           "cif_dementia", paste0("Cumulative incidence of ", outcome_label),
+           lower = aj$lower[, k], upper = aj$upper[, k])
 
 # Cause-specific Cox models --------------------------------------------------
 # Death before dementia ends time at risk. All four models retain the original
 # unweighted specification, Efron ties and patient-clustered robust SEs.
-fit_cox <- function(adjust_for, keep_x = FALSE) {
-  f <- reformulate(c("is_case", adjust_for), response = "Surv(follow_up_years, event_status == 1L)")
+fit_cox <- function(adjust_for, keep_x = FALSE, exposure = "is_case") {
+  f <- reformulate(c(exposure, adjust_for), response = "Surv(follow_up_years, event_status == 1L)")
   coxph(f, data = model_data, cluster = patid, robust = TRUE, ties = "efron",
         x = keep_x, na.action = na.fail)
 }
@@ -228,7 +334,7 @@ fit_cox <- function(adjust_for, keep_x = FALSE) {
 coeff_names <- c(
   "is_case1"                      = "Advanced CKD (vs control)",
   "index_date_age"                = "Age at index (per year)",
-  "pre_index_date_hypertension"   = "Hypertension",
+#  "pre_index_date_hypertension"   = "Hypertension",
   "pre_index_date_efi_hearing_impairment"  = "Hearing impairment",
   "pre_index_date_efi_visual_impairment"   = "Visual impairment",
   "pre_index_date_stroke_tia"     = "Previous stroke or TIA",
@@ -253,9 +359,18 @@ coeff_names <- c(
   "diabetes_duration_cat5-10"     = "Diabetes duration 5-10 years (vs no diabetes)",
   "diabetes_duration_cat10-20"    = "Diabetes duration 10-20 years (vs no diabetes)",
   "diabetes_duration_cat20+"      = "Diabetes duration 20+ years (vs no diabetes)",
+  "hypertension_duration_cat0-5"  = "Hypertension duration 0-5 years (vs no hypertension)",
+  "hypertension_duration_cat5-10" = "Hypertension duration 5-10 years (vs no hypertension)",
+  "hypertension_duration_cat10-20" = "Hypertension duration 10-20 years (vs no hypertension)",
+  "hypertension_duration_cat20+"   = "Hypertension duration 20+ years (vs no hypertension)",
   "pre_index_date_depression_all" = "History of depression",
   "pre_index_date_tbi"            = "History of traumatic brain injury",
-  "high_ldl_combined"             = "High LDL cholesterol"
+  "high_ldl_combined"             = "High LDL cholesterol",
+  "advanced_ckd_subgroupckd4"     = "CKD stage 4 (vs control)",
+  "advanced_ckd_subgroupckd5_nokrt"           = "CKD stage 5 without KRT (vs control)",
+  "advanced_ckd_subgrouphaemodialysis"        = "Haemodialysis (vs control)",
+  "advanced_ckd_subgroupperitoneal_dialysis"  = "Peritoneal dialysis (vs control)",
+  "advanced_ckd_subgrouptransplant"           = "Kidney transplant (vs control)"
 )
 
 cox_table <- function(fit) {
@@ -291,10 +406,18 @@ save_cox <- function(fit, name) {
   invisible(results)
 }
 
-save_cox(fit_cox(character(0)), "cox_unadjusted")
+unadjusted_cox <- fit_cox(character(0), keep_x = TRUE)
+save_cox(unadjusted_cox, "cox_unadjusted")
+ph_check_unadjusted <- cox.zph(unadjusted_cox)
+print(ph_check_unadjusted)
+save_output(ph_check_unadjusted, "ph_check_unadjusted")
 save_cox(fit_cox(sociodemographic), "cox_sociodemographic")
 save_cox(fit_cox(risk_factors), "cox_risk_factors")
-save_cox(fit_cox(for_modification), "cox_for_modification")
+for_modification_cox <- fit_cox(character(0), keep_x = TRUE)
+save_cox(for_modification_cox, "cox_for_modification")
+ph_check_for_modification <- cox.zph(for_modification_cox)
+print(ph_check_for_modification)
+save_output(ph_check_for_modification, "ph_check_for_modification")
 
 dementia_cox <- fit_cox(c(full), keep_x = TRUE)
 cox_results <- save_cox(dementia_cox, "cox_full")
@@ -306,13 +429,45 @@ ph_check <- cox.zph(dementia_cox)
 print(ph_check)
 save_output(ph_check, "ph_check")
 
+# Advanced CKD subgroup analysis ----------------------------------------------------------
+
+save_cox(fit_cox(character(0), exposure = "advanced_ckd_subgroup"),
+  "cox_subgroup_unadjusted"
+)
+
+save_cox(fit_cox(sociodemographic, exposure = "advanced_ckd_subgroup"),
+  "cox_subgroup_sociodemographic"
+)
+
+save_cox(fit_cox(risk_factors, exposure = "advanced_ckd_subgroup"),
+  "cox_subgroup_risk_factors"
+)
+
+dementia_cox_subgroup <- fit_cox(full,
+  keep_x = TRUE,
+  exposure = "advanced_ckd_subgroup"
+)
+
+cox_results_subgroup <- save_cox(dementia_cox_subgroup,
+  "cox_subgroup_full"
+)
+
+print(cox_results_subgroup, width = Inf, n = Inf)
+
+# Proportional hazards check
+ph_check_subgroup <- cox.zph(dementia_cox_subgroup)
+
+print(ph_check_subgroup)
+
+save_output(ph_check_subgroup, "ph_check_subgroup")
+
 } # End of outcome loop
 
 # Render the Quarto report with the specified parameters. The report will read the saved RDS files.
 quarto::quarto_render(
   input = "C:\\Users\\rk535\\OneDrive\\1 - PhD\\Data Science\\CPRD\\Github clone\\CPRDKidneyFailureCognitive\\CPRD-RobertK-CKD-cohort\\Outputs\\Analysis outputs.qmd",
   output_format = "html",
-  output_file = paste0("dementia_", endpoint, output_suffix, ".html"),
+  output_file = paste0(format(Sys.Date(), "%Y%m%d"),"dementia_", endpoint, output_suffix, ".html"),
   execute_params = list(
     report_endpoint = endpoint,
     report_suffix   = output_suffix

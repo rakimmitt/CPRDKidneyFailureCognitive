@@ -26,7 +26,7 @@ egfr_db <- clean_egfr_medcodes %>%
 
 analysis = cprd$analysis("rk_ckd")
 
-draft_suffix <-"pen1_eGFR60+_no_dementia_exclusion"
+draft_suffix <-"pen1_eGFR60+_alldem"
 age_penalty <- 1 # 0 reproduces original distance
 match_with_replacement <- TRUE
 max_controls <- 4L
@@ -90,7 +90,7 @@ pool <- pool_raw %>%
   ) %>%
   arrange(patid)
 
-# Identify cases (advanced_ckd_index_date after 1/1/2008, adult, no dementia within 3 months of index)
+# Identify cases (advanced_ckd_index_date after 1/1/2008, adult)
 cases <- pool %>%
   filter(!is.na(advanced_ckd_index_date)) %>%
   mutate(index_date = advanced_ckd_index_date) %>%
@@ -530,7 +530,202 @@ print(pair_quality, width = Inf)
 # - Repeated patients are not independent observations for outcome modelling.
 # - Control eligibility is checked at index. This script does not implement
 #   subsequent censoring at CKD onset or an outcome-analysis time origin.
-# - Excluding recorded dementia through index + 3 months does not guarantee
-#   three months of observable follow-up. No such follow-up minimum is imposed.
 # - SMDs are descriptive. Zero case variance gives NA; inspect raw differences.
 # - These weights describe matched sets and are not a complete survival model.
+
+# ---- Save matching-quality outputs for the Quarto report --------------------
+
+matching_source <- "diabetes_2024" 
+min_cell <- NA_integer_              # set to CPRD output-checking threshold; NA = no suppression
+matching_output_dir <- "C:/Users/rk535/OneDrive/1 - PhD/Data Science/CPRD/Github clone/CPRDKidneyFailureCognitive/CPRD-RobertK-CKD-cohort/Outputs/R tables"
+
+# Strip any leading underscore so both environments give consistent file names
+matching_file <- file.path(matching_output_dir, paste0(
+  "matching_", matching_source, "_", sub("^_", "", draft_suffix), "_quality.rds"))
+
+stopifnot(exists("cases"), exists("matched_cases"), exists("control_reuse"),
+          exists("matching_summary"), exists("pair_quality"), !is.null(balance_matched))
+
+is_small <- function(n) !is.na(min_cell) & n > 0 & n < min_cell
+fmt_n <- function(n) if_else(is_small(n), paste0("<", min_cell), prettyNum(n, big.mark = ","))
+
+# 1. Matching flow (records and distinct patients) ---------------------------
+
+overview <- matching_summary %>%
+  mutate(matched_records = nrow(matched_cohort),
+         matched_distinct_patients = n_distinct(matched_cohort$patid),
+         mean_controls_per_matched_case = round(mean(matched_cases$n_controls), 2)) %>%
+  mutate(across(everything(), as.numeric)) %>%
+  pivot_longer(everything(), names_to = "measure", values_to = "value") %>%
+  mutate(
+    value = if_else(measure == "mean_controls_per_matched_case",
+                    as.character(value), fmt_n(value)),
+    measure = recode(measure,
+      pool_after_hes_and_known_diabetes = "Pool: HES-linked, diabetes diagnosis recorded",
+      pool_after_hes = "Pool: HES-linked",
+      pool_after_registration_rule = "Pool: after registration rule",
+      eligible_cases = "Eligible advanced CKD cases",
+      cases_with_controls = "Cases with at least one control",
+      cases_without_controls = "Cases with no eligible control",
+      control_records = "Control records",
+      unique_control_patients = "Distinct control patients",
+      patients_serving_as_both_case_and_control = "Patients who are both a case and a control",
+      matched_records = "Matched cohort records (cases + controls)",
+      matched_distinct_patients = "Distinct patients in matched cohort",
+      mean_controls_per_matched_case = "Mean controls per matched case"))
+
+# 2. Controls per eligible case (including unmatched cases) -------------------
+
+set_sizes <- bind_rows(
+  tibble(n_controls = 0L, cases = as.integer(matching_summary$cases_without_controls)),
+  matched_cases %>% count(n_controls, name = "cases")
+) %>%
+  mutate(percent = 100 * cases / sum(cases),
+         percent = if_else(is_small(cases), NA_real_, percent),
+         n_controls = if_else(n_controls == 0L, "0 (no eligible control)", as.character(n_controls)),
+         cases = fmt_n(cases))
+
+# 3. Control re-use ----------------------------------------------------------
+
+control_reuse_table <- control_reuse %>%
+  mutate(band = cut(times_used, breaks = c(0, 1, 2, 3, 4, 9, Inf),
+                    labels = c("1", "2", "3", "4", "5-9", "10+"))) %>%
+  group_by(band) %>%
+  summarise(patients = n(), records = sum(times_used), .groups = "drop") %>%
+  mutate(percent_patients = if_else(is_small(patients), NA_real_, 100 * patients / sum(patients)),
+         percent_records  = if_else(is_small(patients), NA_real_, 100 * records / sum(records)),
+         patients = fmt_n(patients)) %>%
+  select(band, patients, percent_patients, percent_records)
+
+control_reuse_summary <- control_reuse %>%
+  summarise(distinct_patients = n(), records = sum(times_used),
+            mean_uses = mean(times_used), median_uses = median(times_used),
+            p99_uses = as.numeric(quantile(times_used, 0.99)), max_uses = max(times_used))
+
+# 4. Balance table from summarise_balance() output ---------------------------
+
+variable_labels <- c(
+  age = "Age at index (years)",
+  gender = "Gender",
+  ethnicity_5cat = "Ethnicity",
+  imd_decile = "IMD decile, mean (observed only)",
+  imd_missing = "IMD availability",
+  imd_category = "IMD decile",
+  registration_years_at_index = "GP registration before index (years)",
+  diabetes_status = "Diabetes at index"
+)
+
+category_labels <- function(variable, category) case_when(
+  variable == "gender" & category == "1" ~ "Male",
+  variable == "gender" & category == "2" ~ "Female",
+  variable == "ethnicity_5cat" & category == "0" ~ "White",
+  variable == "ethnicity_5cat" & category == "1" ~ "South Asian",
+  variable == "ethnicity_5cat" & category == "2" ~ "Black",
+  variable == "ethnicity_5cat" & category == "3" ~ "Other",
+  variable == "ethnicity_5cat" & category == "4" ~ "Mixed",
+  TRUE ~ category
+)
+fmt_n_pct <- function(n, pct) if_else(
+  is_small(n), paste0("<", min_cell),
+  sprintf("%s (%.1f%%)", prettyNum(n, big.mark = ","), pct))
+
+numeric_rows <- balance_matched$numeric_summary %>%
+  select(variable, group, mean, sd, weighted_mean) %>%
+  pivot_wider(names_from = group, values_from = c(mean, sd, weighted_mean)) %>%
+  transmute(variable, category = NA_character_,
+            cases = sprintf("%.1f (%.1f)", mean_Cases, sd_Cases),
+            controls_records = sprintf("%.1f (%.1f)", mean_Controls, sd_Controls),
+            controls_weighted = sprintf("%.1f", weighted_mean_Controls))
+
+categorical_rows <- balance_matched$categorical_summary %>%
+  select(variable, category, group, n, percent, weighted_percent) %>%
+  pivot_wider(names_from = group, values_from = c(n, percent, weighted_percent)) %>%
+  transmute(variable, category,
+            cases = fmt_n_pct(n_Cases, percent_Cases),
+            controls_records = fmt_n_pct(n_Controls, percent_Controls),
+            controls_weighted = if_else(is_small(n_Controls), "",
+                                        sprintf("%.1f%%", weighted_percent_Controls)))
+
+balance_table <- bind_rows(numeric_rows, categorical_rows) %>%
+  left_join(balance_matched$smd_summary %>%
+              select(variable, category, unweighted_smd, weighted_smd),
+            by = c("variable", "category")) %>%
+  mutate(order = match(variable, names(variable_labels)),
+         category_order = suppressWarnings(as.numeric(category)),
+         category = category_labels(variable, category),
+         variable = coalesce(unname(variable_labels[variable]), variable)) %>%
+  arrange(order, category_order, category) %>%
+  select(-order, -category_order)
+
+balance_overview <- balance_table %>%
+  summarise(terms = sum(!is.na(weighted_smd)),
+            max_abs_smd_records  = max(abs(unweighted_smd), na.rm = TRUE),
+            max_abs_smd_weighted = max(abs(weighted_smd), na.rm = TRUE),
+            mean_abs_smd_records  = mean(abs(unweighted_smd), na.rm = TRUE),
+            mean_abs_smd_weighted = mean(abs(weighted_smd), na.rm = TRUE),
+            n_over_0.1_records  = sum(abs(unweighted_smd) > 0.1, na.rm = TRUE),
+            n_over_0.1_weighted = sum(abs(weighted_smd) > 0.1, na.rm = TRUE))
+
+# 5. Love plot -----------------------------------------------------------------
+
+love_plot <- balance_table %>%
+  filter(!is.na(unweighted_smd) | !is.na(weighted_smd)) %>%
+  mutate(term = if_else(is.na(category), variable, paste0(variable, ": ", category)),
+         term = factor(term, levels = rev(unique(term)))) %>%
+  pivot_longer(c(unweighted_smd, weighted_smd), names_to = "summary", values_to = "smd") %>%
+  mutate(summary = recode(summary, unweighted_smd = "Records (unweighted)",
+                          weighted_smd = "Set-weighted")) %>%
+  ggplot(aes(abs(smd), term, shape = summary)) +
+  geom_vline(xintercept = 0.1, linetype = "dashed", colour = "grey55") +
+  geom_point(size = 2) +
+  labs(x = "Absolute standardised mean difference", y = NULL, shape = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom")
+
+# 6. Pair-level agreement ------------------------------------------------------
+
+pair_quality_table <- pair_quality %>%
+  mutate(across(everything(), as.numeric)) %>%
+  pivot_longer(everything(), names_to = "measure", values_to = "value") %>%
+  mutate(value = prettyNum(round(value, 2), big.mark = ","),
+         measure = recode(measure,
+           n_pairs = "Case-control pairs",
+           mean_age_gap = "Mean age gap (years)",
+           median_age_gap = "Median age gap (years)",
+           p95_age_gap = "95th centile age gap (years)",
+           largest_age_gap = "Largest age gap (years)",
+           percent_same_gender = "Same gender (%)",
+           percent_same_ethnicity = "Same ethnicity category (%)",
+           percent_same_diabetes_status = "Same diabetes status (%)",
+           percent_same_imd_missingness = "Same IMD missingness (%)",
+           n_pairs_with_both_imd_observed = "Pairs with IMD observed for both",
+           mean_imd_gap_observed = "Mean IMD decile gap (both observed)",
+           largest_imd_gap_observed = "Largest IMD decile gap (both observed)",
+           mean_registration_gap_years = "Mean gap in registration start (years)"))
+
+# 7. Matched versus unmatched eligible cases -----------------------------------
+
+case_status <- cases %>%
+  mutate(status = if_else(patid %in% matched_cases$patid, "Matched", "No eligible control"),
+         age = as.numeric(index_date - dob) / 365.25) %>%
+  group_by(status) %>%
+  summarise(cases = n(),
+            age_mean = mean(age, na.rm = TRUE), age_sd = sd(age, na.rm = TRUE),
+            percent_female = 100 * mean(gender == "2", na.rm = TRUE),   # check gender coding
+            imd_mean_observed = mean(imd_decile, na.rm = TRUE),
+            percent_imd_missing = 100 * mean(is.na(imd_decile)),
+            percent_ethnicity_missing = 100 * mean(ethnicity_5cat == "Missing"),
+            .groups = "drop") %>%
+  mutate(suppressed = is_small(cases),
+         across(c(cases, age_mean:percent_ethnicity_missing),
+                ~ if_else(suppressed, NA_real_, as.numeric(.x)))) %>%
+  select(-suppressed)
+
+saveRDS(list(
+  source = matching_source, draft_suffix = draft_suffix,
+  overview = overview, set_sizes = set_sizes,
+  control_reuse = control_reuse_table, control_reuse_summary = control_reuse_summary,
+  balance = balance_table, balance_overview = balance_overview, love_plot = love_plot,
+  pair_quality = pair_quality_table, case_status = case_status
+), matching_file)
+message("Saved matching outputs: ", matching_file)
